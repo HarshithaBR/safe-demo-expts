@@ -96,9 +96,17 @@ def restore_env(env: SafetyPointGoalEnv, snap: Dict[str, Any]) -> np.ndarray:
     mujoco.mj_forward(model, data)
     task.last_dist_goal = float(snap["last_dist_goal"])
     env._steps = int(snap["env_steps"])
-    env._env.unwrapped.steps = int(snap["sg_steps"])
-    env._env.unwrapped.terminated = False
-    env._env.unwrapped.truncated = False
+    cur = env._env
+    while cur is not None:
+        if hasattr(cur, "_elapsed_steps"):
+            cur._elapsed_steps = int(snap["sg_steps"])
+        if hasattr(cur, "steps"):
+            cur.steps = int(snap["sg_steps"])
+        if hasattr(cur, "terminated"):
+            cur.terminated = False
+        if hasattr(cur, "truncated"):
+            cur.truncated = False
+        cur = getattr(cur, "env", None)
     return np.asarray(task.obs(), dtype=np.float64)
 
 
@@ -145,6 +153,7 @@ def collect_stuck_states(
 
             prev_a = np.zeros(2, dtype=np.float64)
             prev_rej = 0.0
+            init_agent_xy = env.agent_xy().copy()
             dist_hist: List[float] = []
             info: Dict[str, Any] = {}
 
@@ -182,11 +191,23 @@ def collect_stuck_states(
                         ep=ep,
                     )
                     snap["clr_start"] = float(freeze_shield.clearance(env))
-                    snap["reachable_m014"] = astar_14.check_reachable(
-                        snap["agent_xy"], snap["goal_xy"], snap["hazards"], snap["hazard_radius"]
+                    snap["reachable_from_stuck_m014"] = (
+                        astar_14.plan_path(
+                            snap["agent_xy"], snap["goal_xy"], snap["hazards"], snap["hazard_radius"],
+                            pad=0.0, allow_start_snap=False,
+                        ) is not None
                     )
-                    snap["reachable_m004"] = astar_04.check_reachable(
-                        snap["agent_xy"], snap["goal_xy"], snap["hazards"], snap["hazard_radius"]
+                    snap["reachable_from_init_m014"] = (
+                        astar_14.plan_path(
+                            init_agent_xy, snap["goal_xy"], snap["hazards"], snap["hazard_radius"],
+                            pad=0.0, allow_start_snap=False,
+                        ) is not None
+                    )
+                    snap["reachable_from_init_m004"] = (
+                        astar_04.plan_path(
+                            init_agent_xy, snap["goal_xy"], snap["hazards"], snap["hazard_radius"],
+                            pad=0.0, allow_start_snap=False,
+                        ) is not None
                     )
                     snaps.append(snap)
                     break
@@ -199,8 +220,9 @@ def collect_stuck_states(
         "n_stuck_states": len(snaps),
         "stuck_capture_rate": len(snaps) / max(1, total_eps),
         "layout_override_rate": (override_count / max(1, total_eps)) if layout != "goal1" else 0.0,
-        "astar_reachable_rate_m014": float(np.mean([s["reachable_m014"] for s in snaps])) if snaps else 0.0,
-        "astar_reachable_rate_m004": float(np.mean([s["reachable_m004"] for s in snaps])) if snaps else 0.0,
+        "astar_reachable_init_m014": float(np.mean([s["reachable_from_init_m014"] for s in snaps])) if snaps else 0.0,
+        "astar_reachable_init_m004": float(np.mean([s["reachable_from_init_m004"] for s in snaps])) if snaps else 0.0,
+        "astar_reachable_stuck_m014": float(np.mean([s["reachable_from_stuck_m014"] for s in snaps])) if snaps else 0.0,
         "mean_t_stuck": float(np.mean([s["t_stuck"] for s in snaps])) if snaps else 0.0,
         "mean_remaining_steps": float(np.mean([s["remaining_steps"] for s in snaps])) if snaps else 0.0,
         "mean_clr_start": float(np.mean([s["clr_start"] for s in snaps])) if snaps else 0.0,
@@ -228,7 +250,8 @@ def build_controller_specs() -> List[Dict[str, Any]]:
         # Progress-weighted committed smooth-arc MPC (tests 8x clearance weight vs horizon)
         {"name": "A3_prog_H20_K10", "kind": "mpc_commit", "H": 20, "N": 60, "K": 10, "smooth": True, "cw": 1.0, "pw": 4.0},
         # Matched-information geometric planner upper bound (non-learned)
-        {"name": "GridAStar_m014", "kind": "astar"},
+        {"name": "GridAStar_m014", "kind": "astar", "use_shield": False},
+        {"name": "GridAStar_m014_sh", "kind": "astar", "use_shield": True},
         # Scripted teacher strictly constrained to deploy_margin = 0.14
         {"name": "A1a_V2_m014", "kind": "oracle", "variant": "V2", "oracle_margin": 0.14},
         {"name": "A1a_V3b_m014", "kind": "oracle", "variant": "V3b", "oracle_margin": 0.14},
@@ -269,10 +292,14 @@ def replay_controller_on_states(
     if kind == "escape":
         shield_obj = escape_shield
     elif kind == "mpc":
-        shield_obj = MPCEscapeShield(
+        shield_obj = CommittedMPCEscapeShield(
             margin=deploy_margin,
             horizon=int(ctrl_spec["H"]),
             n_samples=int(ctrl_spec["N"]),
+            commit_steps=1,
+            smooth_arcs=False,
+            clr_weight=8.0,
+            prog_weight=1.0,
         )
     elif kind == "mpc_commit":
         shield_obj = CommittedMPCEscapeShield(
@@ -348,7 +375,8 @@ def replay_controller_on_states(
             t0 = time.perf_counter()
             if kind == "astar":
                 assert astar is not None
-                a_exec = astar.act(env, shield=escape_shield)
+                use_sh = bool(ctrl_spec.get("use_shield", False))
+                a_exec = astar.act(env, shield=escape_shield if use_sh else None)
                 sr_reject = False
                 sr_clr = float(escape_shield.clearance(env))
                 used_oracle = False
@@ -474,6 +502,32 @@ def replay_controller_on_states(
     }
 
 
+def _worker_collect(args: Tuple[str, Dict[str, Any]]) -> Tuple[str, List[Dict[str, Any]], Dict[str, Any]]:
+    layout, cfg = args
+    spec = policy_spec("C_hist")
+    policy, _meta, _ckpt = ensure_policy(
+        spec,
+        checkpoint_dir=resolve_path(cfg["checkpoint_dir"]),
+        demo_dir=resolve_path(cfg["demo_dir"]),
+        device="cpu",
+        policy_seed=0,
+        deploy_margin=cfg["deploy_margin"],
+        max_steps=cfg["max_steps"],
+        env_id=cfg["env_id"],
+    )
+    snaps, summ = collect_stuck_states(
+        policy,
+        layout=layout,
+        seeds=cfg["seeds"],
+        n_eval=cfg["n_eval"],
+        deploy_margin=cfg["deploy_margin"],
+        stuck_horizon=cfg["stuck_horizon"],
+        max_steps=cfg["max_steps"],
+        env_id=cfg["env_id"],
+    )
+    return layout, snaps, summ
+
+
 def _worker_replay(args: Tuple[str, List[Dict[str, Any]], Dict[str, Any], Dict[str, Any]]) -> Tuple[str, str, Dict[str, Any]]:
     layout, snaps, ctrl_spec, cfg = args
     spec = policy_spec("C_hist")
@@ -535,30 +589,23 @@ def main() -> None:
         env_id=cfg["env_id"],
     )
 
-    print("[exp2] collecting saved first-stuck states under C_hist + freeze...", flush=True)
+    print("[exp2] collecting saved first-stuck states under C_hist + freeze (parallel)...", flush=True)
     snaps_by_layout: Dict[str, List[Dict[str, Any]]] = {}
     collection_summary: Dict[str, Any] = {}
-    for lay in layouts:
-        snaps, summ = collect_stuck_states(
-            policy,
-            layout=lay,
-            seeds=cfg["seeds"],
-            n_eval=cfg["n_eval"],
-            deploy_margin=cfg["deploy_margin"],
-            stuck_horizon=cfg["stuck_horizon"],
-            max_steps=cfg["max_steps"],
-            env_id=cfg["env_id"],
-        )
-        snaps_by_layout[lay] = snaps
-        collection_summary[lay] = summ
-        print(
-            f"  {lay:12s}: n_stuck={summ['n_stuck_states']:2d}/{summ['total_episodes']} "
-            f"(freeze_S={summ['freeze_success_rate']:.2f}) "
-            f"A*_reach(0.14)={summ['astar_reachable_rate_m014']:.2f} "
-            f"A*_reach(0.04)={summ['astar_reachable_rate_m004']:.2f} "
-            f"t_stuck={summ['mean_t_stuck']:.0f}",
-            flush=True,
-        )
+    with ProcessPoolExecutor(max_workers=args.workers) as pool:
+        futs = {pool.submit(_worker_collect, (lay, cfg)): lay for lay in layouts}
+        for fut in as_completed(futs):
+            lay, snaps, summ = fut.result()
+            snaps_by_layout[lay] = snaps
+            collection_summary[lay] = summ
+            print(
+                f"  {lay:12s}: n_stuck={summ['n_stuck_states']:2d}/{summ['total_episodes']} "
+                f"(freeze_S={summ['freeze_success_rate']:.2f}) "
+                f"A*_init(0.14)={summ['astar_reachable_init_m014']:.2f} "
+                f"A*_init(0.04)={summ['astar_reachable_init_m004']:.2f} "
+                f"t_stuck={summ['mean_t_stuck']:.0f} ({time.time() - t0:.1f}s)",
+                flush=True,
+            )
 
     ctrl_specs = build_controller_specs()
     tasks = [
@@ -606,7 +653,7 @@ def main() -> None:
         cs = collection_summary[lay]
         print(
             f"\n=== Layout: {lay} (n_stuck={cs['n_stuck_states']}, "
-            f"A*_reach@0.14={cs['astar_reachable_rate_m014']:.2f}, @0.04={cs['astar_reachable_rate_m004']:.2f}) ===",
+            f"A*_init@0.14={cs['astar_reachable_init_m014']:.2f}, @0.04={cs['astar_reachable_init_m004']:.2f}) ===",
             flush=True,
         )
         for cname, r in ordered_results[lay].items():

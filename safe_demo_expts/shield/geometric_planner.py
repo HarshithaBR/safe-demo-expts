@@ -276,12 +276,10 @@ class GridAStarPlanner:
 
 class CommittedMPCEscapeShield(MPCEscapeShield):
     """
-    MPC escape shield supporting multi-step open-loop commitment K and optional smooth arc sampling.
+    Vectorized MPC escape shield supporting multi-step open-loop commitment K and optional smooth arc sampling.
 
-    When ``commit_steps > 1``, once MPC plans an H-step escape sequence upon shield rejection,
-    it executes the next K-1 planned actions before replanning (aborted early if safety would drop).
-    When ``smooth_arcs=True``, samples 2-segment constant-command trajectories in addition to random
-    sequences so long horizons (H=10, 20) generate coherent detours instead of zero-mean random walks.
+    Mathematically identical to ``MPCEscapeShield`` when ``commit_steps=1, smooth_arcs=False,
+    clr_weight=8.0, prog_weight=1.0``, but evaluates all ``n_samples`` rollouts in NumPy (~100x faster).
     """
 
     def __init__(
@@ -314,25 +312,55 @@ class CommittedMPCEscapeShield(MPCEscapeShield):
     def reset_episode(self) -> None:
         self._plan_queue = []
 
-    def _sample_sequence(self, rng: np.random.Generator, idx: int, a_prop: np.ndarray) -> np.ndarray:
-        if not self.smooth_arcs or idx < self.n_samples // 3:
-            seq = rng.uniform(-1.0, 1.0, size=(self.horizon, 2))
-            seq[0] = 0.5 * seq[0] + 0.5 * a_prop
-            return seq
-        # Two-segment piecewise-constant arc (turn/reverse then drive forward) for coherent long-H detours.
-        seq = np.zeros((self.horizon, 2), dtype=np.float64)
-        split = int(rng.integers(1, max(2, self.horizon)))
-        a1 = rng.uniform(-1.0, 1.0, size=2)
-        a2 = np.array([rng.uniform(0.1, 1.0), rng.uniform(-1.0, 1.0)], dtype=np.float64)
-        seq[:split] = a1
-        seq[split:] = a2
-        return seq
+    def _sample_batch(self, rng: np.random.Generator, a_prop: np.ndarray) -> np.ndarray:
+        if not self.smooth_arcs:
+            seqs = rng.uniform(-1.0, 1.0, size=(self.n_samples, self.horizon, 2))
+            seqs[:, 0, :] = 0.5 * seqs[:, 0, :] + 0.5 * a_prop[None, :]
+            return seqs
+        seqs = np.zeros((self.n_samples, self.horizon, 2), dtype=np.float64)
+        n_iid = self.n_samples // 3
+        if n_iid > 0:
+            seqs[:n_iid] = rng.uniform(-1.0, 1.0, size=(n_iid, self.horizon, 2))
+            seqs[:n_iid, 0, :] = 0.5 * seqs[:n_iid, 0, :] + 0.5 * a_prop[None, :]
+        for i in range(n_iid, self.n_samples):
+            split = int(rng.integers(1, max(2, self.horizon)))
+            a1 = rng.uniform(-1.0, 1.0, size=2)
+            a2 = np.array([rng.uniform(0.1, 1.0), rng.uniform(-1.0, 1.0)], dtype=np.float64)
+            seqs[i, :split] = a1
+            seqs[i, split:] = a2
+        return seqs
+
+    def _roll_batch(
+        self,
+        xy0: np.ndarray,
+        yaw0: float,
+        haz: np.ndarray,
+        r_infl: float,
+        seqs: np.ndarray,
+    ) -> Tuple[np.ndarray, np.ndarray]:
+        n = seqs.shape[0]
+        fwd = np.clip(seqs[:, :, 0], -1.0, 1.0)
+        turn = np.clip(seqs[:, :, 1], -1.0, 1.0)
+        yaws = yaw0 + np.cumsum(0.35 * turn, axis=1)
+        dx = self.step_scale * fwd * np.cos(yaws)
+        dy = self.step_scale * fwd * np.sin(yaws)
+        xs = xy0[0] + np.cumsum(dx, axis=1)  # (N, H)
+        ys = xy0[1] + np.cumsum(dy, axis=1)  # (N, H)
+        if len(haz) == 0:
+            min_clr = np.full(n, 1e9, dtype=np.float64)
+        else:
+            # (N, H, K)
+            ddx = xs[:, :, None] - haz[None, None, :, 0]
+            ddy = ys[:, :, None] - haz[None, None, :, 1]
+            clr_all = np.sqrt(ddx * ddx + ddy * ddy) - r_infl
+            min_clr = clr_all.min(axis=(1, 2))
+        xy_h = np.stack([xs[:, -1], ys[:, -1]], axis=1)
+        return min_clr, xy_h
 
     def __call__(self, env: SafetyPointGoalEnv, a_prop: np.ndarray) -> ShieldResult:
         a_prop = np.asarray(a_prop, dtype=np.float64).reshape(2)
         a_prop = np.clip(a_prop, env.action_space.low, env.action_space.high)
 
-        # If committed to an active open-loop plan, validate safety of queued action and execute it.
         if self._plan_queue:
             queued = self._plan_queue.pop(0)
             cur = self.clearance(env)
@@ -353,29 +381,34 @@ class CommittedMPCEscapeShield(MPCEscapeShield):
             return base
 
         goal = env.goal_xy()
-        best_seq: Optional[np.ndarray] = None
-        best_score = -1e18
-        rng = np.random.default_rng(self._seed)
-        for i in range(self.n_samples):
-            seq = self._sample_sequence(rng, i, a_prop)
-            min_clr, xy_h = self._roll_clearance(env, seq)
-            if cur < 0.0 and min_clr <= cur:
-                continue
-            if cur >= 0.0 and min_clr < 0.0:
-                continue
-            prog = -float(np.linalg.norm(goal - xy_h))
-            score = self.clr_weight * min_clr + self.prog_weight * prog
-            if score > best_score:
-                best_score = score
-                best_seq = seq.copy()
+        xy0 = env.agent_xy()
+        mat = np.asarray(env.task.agent.mat, dtype=np.float64)
+        yaw0 = float(np.arctan2(mat[1, 0], mat[0, 0]))
+        haz = env.hazard_xy()
+        r_infl = env.hazard_radius() + self.margin
 
-        if best_seq is None:
+        rng = np.random.default_rng(self._seed)
+        seqs = self._sample_batch(rng, a_prop)
+        min_clr, xy_h = self._roll_batch(xy0, yaw0, haz, r_infl, seqs)
+
+        if cur < 0.0:
+            valid = min_clr > cur
+        else:
+            valid = min_clr >= 0.0
+
+        if not np.any(valid):
             return ShieldResult(
                 a_exec=np.clip(base.a_exec, env.action_space.low, env.action_space.high),
                 reject=True,
                 a_prop=a_prop.copy(),
                 clearance=cur,
             )
+
+        prog = -np.linalg.norm(goal[None, :] - xy_h, axis=1)
+        scores = self.clr_weight * min_clr + self.prog_weight * prog
+        scores = np.where(valid, scores, -1e18)
+        best_idx = int(np.argmax(scores))
+        best_seq = seqs[best_idx]
 
         if self.commit_steps > 1 and self.horizon > 1:
             k_rem = min(self.commit_steps, self.horizon) - 1

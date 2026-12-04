@@ -1,0 +1,42 @@
+{
+  "single_pillar_store": {
+    "A": {
+      "success_mean": 0.3,
+      "success_std": 0.12909944487358058,
+      "stuck_mean": 0.31666666666666665,
+      "reject_mean": 0.20198567972559328
+    },
+    "B": {
+      "success_mean": 0.4722222222222222,
+      "success_std": 0.12044157438154889,
+      "stuck_mean": 0.37222222222222223,
+      "reject_mean": 0.23774835741619482
+    },
+    "C": {
+      "success_mean": 0.3055555555555556,
+      "success_std": 0.11412576991207854,
+      "stuck_mean": 0.3333333333333333,
+      "reject_mean": 0.08051672037880293
+    }
+  },
+  "dual_pillar_corridor": {
+    "A": {
+      "success_mean": 0.18333333333333332,
+      "success_std": 0.10801234497346433,
+      "stuck_mean": 0.37222222222222223,
+      "reject_mean": 0.3353854140965145
+    },
+    "B": {
+      "success_mean": 0.29444444444444445,
+      "success_std": 0.0598351645237167,
+      "stuck_mean": 0.611111111111111,
+      "reject_mean": 0.46896304188935634
+    },
+    "C": {
+      "success_mean": 0.1388888888888889,
+      "success_std": 0.08748897637790902,
+      "stuck_mean": 0.31666666666666665,
+      "reject_mean": 0.14695567427998077
+    }
+  }
+}

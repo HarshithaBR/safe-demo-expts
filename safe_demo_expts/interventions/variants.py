@@ -35,16 +35,37 @@ def action_distance(a: np.ndarray, b: np.ndarray) -> float:
     return float(np.linalg.norm(np.asarray(a, dtype=np.float64) - np.asarray(b, dtype=np.float64)))
 
 
+def backoff_hold_length(
+    attempt: int,
+    base: int = 2,
+    factor: float = 2.0,
+    cap: int = 40,
+) -> int:
+    """Exponential hold length: min(cap, round(base * factor^(attempt - 1)))."""
+    k = max(1, int(attempt))
+    raw = int(round(float(base) * (float(factor) ** (k - 1))))
+    return int(min(int(cap), max(1, raw)))
+
+
+def _canonical_variant_name(name: Optional[str]) -> str:
+    raw = (name or "none").strip().upper()
+    if raw in ("V_BACKOFF", "EXP_BACKOFF", "V5", "BACKOFF"):
+        return "V_BACKOFF"
+    return raw
+
+
 def default_variant_kwargs(name: str) -> Dict[str, Any]:
-    name = name.upper() if name else "NONE"
-    if name == "V2":
+    canon = _canonical_variant_name(name)
+    if canon == "V2":
         return {"v2_n": 10}
-    if name == "V3A":
+    if canon == "V3A":
         return {"v3_agree_tol": 0.35, "v3_max_steps": 40}
-    if name == "V3B":
+    if canon == "V3B":
         return {"v3_disagree_tol": 0.45, "v3_max_steps": 40}
-    if name == "V4":
+    if canon == "V4":
         return {"v4_horizon": 20}
+    if canon == "V_BACKOFF":
+        return {"backoff_base": 2, "backoff_factor": 2.0, "backoff_cap": 40, "backoff_cell": 0.25}
     return {}
 
 
@@ -66,6 +87,10 @@ class InterventionController:
         v3_disagree_tol: float = 0.45,
         v3_max_steps: int = 40,
         v4_horizon: int = 20,
+        backoff_base: int = 2,
+        backoff_factor: float = 2.0,
+        backoff_cap: int = 40,
+        backoff_cell: float = 0.25,
         clearance_fn: Optional[Callable[[SafetyPointGoalEnv], float]] = None,
     ):
         self.variant = (variant or "none").strip()
@@ -75,11 +100,24 @@ class InterventionController:
         self.v3_disagree_tol = float(v3_disagree_tol)
         self.v3_max_steps = int(v3_max_steps)
         self.v4_horizon = int(v4_horizon)
+        self.backoff_base = int(backoff_base)
+        self.backoff_factor = float(backoff_factor)
+        self.backoff_cap = int(backoff_cap)
+        self.backoff_cell = float(backoff_cell)
         self.clearance_fn = clearance_fn
         self.state = InterventionState(name=self.variant)
+        self._situation_attempts: Dict[Tuple[int, int, int], int] = {}
 
     def reset_episode(self) -> None:
         self.state = InterventionState(name=self.variant)
+        self._situation_attempts = {}
+
+    def _situation_key(self, env: SafetyPointGoalEnv) -> Tuple[int, int, int]:
+        xy = env.agent_xy()
+        haz = env.hazard_xy()
+        h_idx = int(np.argmin(np.linalg.norm(haz - xy[None, :], axis=1))) if len(haz) else -1
+        cell = max(self.backoff_cell, 1e-3)
+        return (h_idx, int(np.floor(xy[0] / cell)), int(np.floor(xy[1] / cell)))
 
     @property
     def active(self) -> bool:
@@ -103,7 +141,7 @@ class InterventionController:
     ) -> bool:
         """Begin an intervention burst if this variant is not ``none``."""
         del stuck_info
-        name = self.variant.upper()
+        name = _canonical_variant_name(self.variant)
         if name in ("", "NONE", "NULL"):
             return False
         a_base = np.asarray(a_base, dtype=np.float64).reshape(2)
@@ -127,6 +165,19 @@ class InterventionController:
         elif name == "V4":
             st.hold_action = a_orc
             st.max_steps = self.v4_horizon
+        elif name == "V_BACKOFF":
+            skey = self._situation_key(env)
+            attempt = self._situation_attempts.get(skey, 0) + 1
+            self._situation_attempts[skey] = attempt
+            st.hold_action = a_orc
+            st.max_steps = backoff_hold_length(
+                attempt,
+                base=self.backoff_base,
+                factor=self.backoff_factor,
+                cap=self.backoff_cap,
+            )
+            st.extra["situation_key"] = skey
+            st.extra["attempt"] = attempt
         else:
             raise ValueError(f"unknown intervention variant={self.variant}")
         self.state = st
@@ -146,7 +197,7 @@ class InterventionController:
         if not self.state.active:
             return np.asarray(a_base, dtype=np.float64).reshape(2), False
 
-        name = self.variant.upper()
+        name = _canonical_variant_name(self.variant)
         a_base = np.asarray(a_base, dtype=np.float64).reshape(2)
         used = True
 
@@ -157,7 +208,7 @@ class InterventionController:
             self.state.done = True
             return np.asarray(a, dtype=np.float64).reshape(2), used
 
-        if name == "V2":
+        if name in ("V2", "V_BACKOFF"):
             a = self.state.hold_action if self.state.hold_action is not None else self.oracle_fn(env)
             self.state.steps_taken += 1
             if self.state.steps_taken >= self.state.max_steps:

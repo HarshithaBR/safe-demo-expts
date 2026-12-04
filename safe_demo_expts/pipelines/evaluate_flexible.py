@@ -61,10 +61,16 @@ def evaluate_flexible(
     v3_disagree_tol: float = 0.45,
     v3_max_steps: int = 40,
     v4_horizon: int = 20,
+    backoff_base: int = 2,
+    backoff_factor: float = 2.0,
+    backoff_cap: int = 40,
+    backoff_cell: float = 0.25,
     mpc_horizon: int = 3,
     mpc_samples: int = 24,
     deep_penetration: float = -0.05,
     return_transitions: bool = False,
+    return_episode_metrics: bool = False,
+    episode_indices: Optional[List[int]] = None,
 ) -> Dict[str, Any]:
     """
     Closed-loop eval with optional oracle interventions and recovery hooks.
@@ -126,6 +132,10 @@ def evaluate_flexible(
         v3_disagree_tol=v3_disagree_tol,
         v3_max_steps=v3_max_steps,
         v4_horizon=v4_horizon,
+        backoff_base=backoff_base,
+        backoff_factor=backoff_factor,
+        backoff_cap=backoff_cap,
+        backoff_cell=backoff_cell,
         clearance_fn=lambda e: shield_obj.clearance(e),
     )
     # Prefer shared RecoveryOracle instance for consistency.
@@ -151,8 +161,11 @@ def evaluate_flexible(
     oracle_reject: List[float] = []
     oracle_traj: List[int] = []
     all_transitions: List[Dict[str, Any]] = []
+    episode_records: List[Dict[str, Any]] = []
 
-    for ep in range(n_episodes):
+    ep_list = list(episode_indices) if episode_indices is not None else list(range(n_episodes))
+
+    for ep in ep_list:
         o, _ = env.reset(seed=(seed + 10_000 + ep))
         prev_a = np.zeros(2, dtype=np.float64)
         prev_rej = 0.0
@@ -279,9 +292,11 @@ def evaluate_flexible(
             if terminated or truncated:
                 break
 
+        ep_term_stuck = False
         success = bool(info.get("success"))
         if stuck_terminal and not success:
             terminal_stuck += 1
+            ep_term_stuck = True
         elif (not success) and is_stuck(
             dist_hist,
             stuck_horizon=stuck_horizon,
@@ -290,6 +305,7 @@ def evaluate_flexible(
             deep_penetration=deep_penetration,
         ):
             terminal_stuck += 1
+            ep_term_stuck = True
             ep_ever_stuck = True
 
         if ep_ever_stuck:
@@ -301,14 +317,33 @@ def evaluate_flexible(
             else:
                 unassisted_success += 1
 
-        lengths.append(float(t + 1))
-        reject_rates.append(ep_rejects / max(1, t + 1))
+        ep_len = float(t + 1)
+        ep_rej_rate = ep_rejects / max(1, t + 1)
+        lengths.append(ep_len)
+        reject_rates.append(ep_rej_rate)
         costs.append(ep_cost)
         oracle_actions_eps.append(float(ep_oracle_actions))
         interventions_eps.append(float(ep_interventions))
+        if return_episode_metrics:
+            episode_records.append(
+                {
+                    "ep": int(ep),
+                    "ep_seed": int(seed + 10_000 + ep),
+                    "success": int(success),
+                    "ever_stuck": int(ep_ever_stuck),
+                    "terminal_stuck": int(ep_term_stuck),
+                    "assisted_success": int(success and ep_assisted),
+                    "unassisted_success": int(success and not ep_assisted),
+                    "oracle_actions": float(ep_oracle_actions),
+                    "interventions": float(ep_interventions),
+                    "reject_rate": float(ep_rej_rate),
+                    "cost": float(ep_cost),
+                    "length": float(ep_len),
+                }
+            )
 
     env.close()
-    n = max(1, n_episodes)
+    n = max(1, len(ep_list))
     metrics: Dict[str, Any] = {
         "success_rate": successes / n,
         "ever_stuck_rate": ever_stuck / n,
@@ -321,11 +356,13 @@ def evaluate_flexible(
         "mean_reject_rate": float(np.mean(reject_rates)) if reject_rates else 0.0,
         "mean_episode_cost": float(np.mean(costs)) if costs else 0.0,
         "mean_length": float(np.mean(lengths)) if lengths else 0.0,
-        "n_episodes": float(n_episodes),
+        "n_episodes": float(len(ep_list)),
         "variant": variant or "none",
         "budget": float(0.0 if variant is None else (budget_cap if budget_cap < 10**8 else -1.0)),
         "shield": shield_name,
     }
+    if return_episode_metrics:
+        metrics["episodes"] = episode_records
 
     if collect_oracle_buffer:
         if oracle_obs:

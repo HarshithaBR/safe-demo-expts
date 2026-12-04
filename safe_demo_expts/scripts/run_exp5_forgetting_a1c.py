@@ -1213,6 +1213,8 @@ def _eval_a1c_or_ref_worker(payload: Dict[str, Any]) -> Dict[str, Any]:
                 rows = eval_policy_full_episodes(
                     policy, eval_seed=es, n_episodes=payload["n_eval"], deploy_margin=deploy_margin, shield_mode="escape"
                 )
+                for row in rows:
+                    row["eval_seed"] = es
             else:
                 m = evaluate_flexible(
                     policy,
@@ -1263,8 +1265,13 @@ def run_part_5b(
     per_policy_seed: List[Dict[str, Any]] = []
 
     for pseed in policy_seeds:
+        pseed_cache = art_dir / f"exp5b_pseed{pseed}_n{n_eval}.json"
+        if pseed_cache.exists():
+            print(f"\n--- Policy seed {pseed} (loaded from cache {pseed_cache}) ---", flush=True)
+            per_policy_seed.append(json.loads(pseed_cache.read_text()))
+            continue
         t_ps = time.time()
-        print(f"\n--- Policy seed {pseed} ---")
+        print(f"\n--- Policy seed {pseed} ---", flush=True)
         # Use existing checkpoint for seed=0 if available, otherwise train into exp5_artifacts
         base_ckpt = art_dir / f"C_hist_base_pseed{pseed}.pt"
         if pseed == 0 and (ROOT / "results" / "checkpoints" / "s1_mid_modeC_hist1_seed0.pt").exists():
@@ -1432,10 +1439,12 @@ def run_part_5b(
                 }
             )
 
-        # 5. Evaluate all A1b and A1c conditions in parallel across 4 cores
+        # 5. Evaluate all A1b and A1c conditions in ONE combined pool across 4 cores
         with ProcessPoolExecutor(max_workers=4) as ex:
-            a1b_results = list(ex.map(_eval_a1b_condition_worker, a1b_payloads))
-            a1c_results = list(ex.map(_eval_a1c_or_ref_worker, a1c_payloads))
+            fut_a1b = [ex.submit(_eval_a1b_condition_worker, p) for p in a1b_payloads]
+            fut_a1c = [ex.submit(_eval_a1c_or_ref_worker, p) for p in a1c_payloads]
+            a1b_results = [f.result() for f in fut_a1b]
+            a1c_results = [f.result() for f in fut_a1c]
 
         # 6. Summarize splits per condition
         def _split_metrics(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
@@ -1520,15 +1529,15 @@ def run_part_5b(
                     "saved_stuck_freeze_allow_exit": r["stuck_exit"],
                 }
 
-        per_policy_seed.append(
-            {
-                "policy_seed": pseed,
-                "corr_buffer_stats": corr_buf["mismatch_stats"],
-                "stuck_clearance_stats": snap_clearance_stats,
-                "conditions": cond_map,
-            }
-        )
-        print(f"  [pseed={pseed}] finished in {time.time() - t_ps:.1f}s")
+        pseed_obj = {
+            "policy_seed": pseed,
+            "corr_buffer_stats": corr_buf["mismatch_stats"],
+            "stuck_clearance_stats": snap_clearance_stats,
+            "conditions": cond_map,
+        }
+        pseed_cache.write_text(json.dumps(pseed_obj, indent=2))
+        per_policy_seed.append(pseed_obj)
+        print(f"  [pseed={pseed}] finished in {time.time() - t_ps:.1f}s (cached {pseed_cache})", flush=True)
 
     # Aggregate across policy seeds
     all_names = list(per_policy_seed[0]["conditions"].keys())

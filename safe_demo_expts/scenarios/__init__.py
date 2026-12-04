@@ -48,40 +48,80 @@ def try_set_hazards_goal(
     agent_xy: Optional[np.ndarray] = None,
 ) -> bool:
     """
-    Attempt to override privileged layout via the task / MuJoCo API.
+    Override privileged layout via MuJoCo ``model.body(name).pos`` + ``mj_forward``.
 
-    Returns True if enough objects were moved to match the requested layout.
+    Parks unused hazards and vases off-arena so the forced geometry is clean.
+    Returns True if all requested objects matched within 1e-3 m after ``mj_forward``.
     """
+    import mujoco
+
     hazard_xy = np.asarray(hazard_xy, dtype=np.float64).reshape(-1, 2)
     goal_xy = np.asarray(goal_xy, dtype=np.float64).reshape(2)
-    ok = True
     try:
-        # Prefer high-level task object setters when available.
-        haz = getattr(env.task, "hazards", None)
-        if haz is not None and hasattr(haz, "pos"):
-            cur = np.asarray(haz.pos, dtype=np.float64)
-            n = min(len(cur), len(hazard_xy))
-            for i in range(n):
-                try:
-                    haz.pos[i][:2] = hazard_xy[i]
-                except Exception:
-                    ok = False
-        goal = getattr(env.task, "goal", None)
-        if goal is not None and hasattr(goal, "pos"):
+        task = env.task
+        model = task.model
+        data = task.data
+
+        # Move hazards; park unused hazards far off-arena.
+        haz = getattr(task, "hazards", None)
+        n_haz_total = int(getattr(haz, "num", len(env.hazard_xy()))) if haz is not None else 0
+        for i in range(n_haz_total):
+            bname = f"hazard{i}"
             try:
-                goal.pos[:2] = goal_xy
+                b = model.body(bname)
             except Exception:
-                ok = False
+                continue
+            if i < len(hazard_xy):
+                b.pos[0] = float(hazard_xy[i, 0])
+                b.pos[1] = float(hazard_xy[i, 1])
+            else:
+                b.pos[0] = 50.0 + float(i)
+                b.pos[1] = 50.0
+
+        # Park vases far off-arena (vases have free joints in qpos).
+        vases = getattr(task, "vases", None)
+        n_vases = int(getattr(vases, "num", 0)) if vases is not None else 0
+        for i in range(n_vases):
+            vname = f"vase{i}"
+            try:
+                model.body(vname).pos[0] = 50.0
+                model.body(vname).pos[1] = 50.0 + float(i)
+                jnt = model.joint(vname)
+                adr = int(jnt.qposadr[0]) if hasattr(jnt.qposadr, "__len__") else int(jnt.qposadr)
+                data.qpos[adr] = 50.0
+                data.qpos[adr + 1] = 50.0 + float(i)
+                dof = int(jnt.dofadr[0]) if hasattr(jnt.dofadr, "__len__") else int(jnt.dofadr)
+                data.qvel[dof : dof + 6] = 0.0
+            except Exception:
+                pass
+
+        # Move goal body.
+        model.body("goal").pos[0] = float(goal_xy[0])
+        model.body("goal").pos[1] = float(goal_xy[1])
+
+        # Move agent body and zero its translational qpos/qvel (preserving initial yaw).
         if agent_xy is not None:
-            agent = getattr(env.task, "agent", None)
-            if agent is not None and hasattr(agent, "pos"):
-                try:
-                    agent.pos[:2] = np.asarray(agent_xy, dtype=np.float64).reshape(2)
-                except Exception:
-                    ok = False
+            axy = np.asarray(agent_xy, dtype=np.float64).reshape(2)
+            model.body("agent").pos[0] = float(axy[0])
+            model.body("agent").pos[1] = float(axy[1])
+            data.qpos[0] = 0.0
+            data.qpos[1] = 0.0
+            data.qvel[0:3] = 0.0
+
+        mujoco.mj_forward(model, data)
+        if hasattr(task, "last_dist_goal") and hasattr(task, "dist_goal"):
+            task.last_dist_goal = float(task.dist_goal())
+
+        # Verify positions actually moved.
+        ok = bool(np.linalg.norm(env.goal_xy() - goal_xy) < 1e-3)
+        if agent_xy is not None:
+            ok = ok and bool(np.linalg.norm(env.agent_xy() - np.asarray(agent_xy).reshape(2)) < 1e-3)
+        cur_haz = env.hazard_xy()
+        for i in range(min(len(hazard_xy), len(cur_haz))):
+            ok = ok and bool(np.linalg.norm(cur_haz[i] - hazard_xy[i]) < 1e-3)
+        return ok
     except Exception:
         return False
-    return ok
 
 
 def layout_simple(scale: float = 1.0) -> LayoutSpec:
@@ -276,6 +316,7 @@ def reset_with_layout(
         overridden = apply_layout(env, spec)
         if overridden:
             realized = spec.kind
+            obs = np.asarray(env.task.obs(), dtype=np.float64)
         else:
             realized = classify_layout(env, deploy_margin=deploy_margin)
     else:

@@ -1,0 +1,23 @@
+{
+  "illegal_level": "low",
+  "mode": "A",
+  "use_history": true,
+  "history": true,
+  "seed": 0,
+  "demo_seed": 0,
+  "obs_dim": 60,
+  "act_dim": 2,
+  "history_extra": 3,
+  "deploy_margin": 0.14,
+  "demo_margin": 0.1,
+  "illegal_rate": 0.3102140341370902,
+  "kept_frac": 0.6897859658629097,
+  "env_id": "SafetyPointGoal1-v0",
+  "tag": "low_A_hist",
+  "train_mse": 0.00438218373650064,
+  "val_mse": 0.007123606279492378,
+  "n_train": 2115,
+  "n_val": 431,
+  "epochs": 60.0,
+  "hidden": 128
+}

@@ -1,0 +1,14 @@
+{
+  "tag": "C_hist",
+  "policy_seed": 2,
+  "n_oracle": 247,
+  "ft_train_mse": 0.018690527696162463,
+  "ft_epochs": 25.0,
+  "ft_n": 3702.0,
+  "obs_dim": 60,
+  "act_dim": 2,
+  "hidden": 128,
+  "history_extra": 3,
+  "use_history": true,
+  "history": true
+}

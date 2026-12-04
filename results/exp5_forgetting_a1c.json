@@ -1,0 +1,3546 @@
+{
+  "config": {
+    "policy_seeds": [
+      0,
+      1,
+      2
+    ],
+    "eval_seeds": [
+      7,
+      77,
+      177
+    ],
+    "n_eval": 20,
+    "total_episodes_per_condition": 180,
+    "collect_episodes": 40,
+    "deploy_margin": 0.14,
+    "oracle_margin": 0.14,
+    "wall_clock_sec": 2320.33
+  },
+  "summary": {
+    "Frozen_BC": {
+      "n_policy_seeds": 3,
+      "overall_succ_mean": 0.6000000000000001,
+      "overall_succ_std": 0.01360827634879543,
+      "overall_stuck_mean": 0.4000000000000001,
+      "overall_stuck_std": 0.01360827634879543,
+      "overall_reject_mean": 0.310128726887896,
+      "overall_reject_std": 0.009308269685348486,
+      "overall_cost_mean": 30.41111111111111,
+      "overall_cost_std": 0.2294652936451493,
+      "overall_len_mean": 124.96666666666665,
+      "overall_len_std": 4.582414049223234,
+      "non_stuck_eps_succ_mean": 1.0,
+      "non_stuck_eps_succ_std": 0.0,
+      "non_stuck_eps_stuck_mean": 0.0,
+      "non_stuck_eps_stuck_std": 0.0,
+      "non_stuck_cos_sim_mean": 1.0,
+      "non_stuck_cos_sim_std": 0.0,
+      "non_stuck_l2_diff_mean": 0.0,
+      "non_stuck_l2_diff_std": 0.0,
+      "saved_stuck_strict_succ_mean": 0.0,
+      "saved_stuck_strict_succ_std": 0.0,
+      "saved_stuck_exit_succ_mean": 0.8192028985507246,
+      "saved_stuck_exit_succ_std": 0.040088250683836875,
+      "saved_stuck_exit_progress_mean": -0.5658457782819162,
+      "saved_stuck_exit_progress_std": 0.10145250224818335
+    },
+    "A1b_only_lr5e4": {
+      "n_policy_seeds": 3,
+      "overall_succ_mean": 0.4055555555555555,
+      "overall_succ_std": 0.054997194092287045,
+      "overall_stuck_mean": 0.4666666666666666,
+      "overall_stuck_std": 0.02721655269759086,
+      "overall_reject_mean": 0.3025745679289309,
+      "overall_reject_std": 0.009775596541638532,
+      "overall_cost_mean": 26.183333333333334,
+      "overall_cost_std": 2.4529272006832668,
+      "overall_len_mean": 206.67777777777778,
+      "overall_len_std": 28.49397705472267,
+      "non_stuck_eps_succ_mean": 0.5365150865150865,
+      "non_stuck_eps_succ_std": 0.07595924031684102,
+      "non_stuck_eps_stuck_mean": 0.38935363935363937,
+      "non_stuck_eps_stuck_std": 0.028613119054820724,
+      "non_stuck_cos_sim_mean": 0.9409201835995922,
+      "non_stuck_cos_sim_std": 0.006892222162023167,
+      "non_stuck_l2_diff_mean": 0.19598690858689394,
+      "non_stuck_l2_diff_std": 0.018886026301487745,
+      "saved_stuck_strict_succ_mean": 0.0,
+      "saved_stuck_strict_succ_std": 0.0,
+      "saved_stuck_exit_succ_mean": 0.6552657004830919,
+      "saved_stuck_exit_succ_std": 0.07357270639211647,
+      "saved_stuck_exit_progress_mean": -0.5043526484006647,
+      "saved_stuck_exit_progress_std": 0.1035269359286287
+    },
+    "A1b_only_lr1e4": {
+      "n_policy_seeds": 3,
+      "overall_succ_mean": 0.5777777777777778,
+      "overall_succ_std": 0.028327886186626582,
+      "overall_stuck_mean": 0.3444444444444444,
+      "overall_stuck_std": 0.06983225049986964,
+      "overall_reject_mean": 0.24137796155067223,
+      "overall_reject_std": 0.05319044099719166,
+      "overall_cost_mean": 17.583333333333332,
+      "overall_cost_std": 3.8544586976450854,
+      "overall_len_mean": 162.34444444444443,
+      "overall_len_std": 29.521135972990646,
+      "non_stuck_eps_succ_mean": 0.7673602173602173,
+      "non_stuck_eps_succ_std": 0.057772242716253634,
+      "non_stuck_eps_stuck_mean": 0.16648791648791647,
+      "non_stuck_eps_stuck_std": 0.0212813930328803,
+      "non_stuck_cos_sim_mean": 0.9602191174628719,
+      "non_stuck_cos_sim_std": 0.008848930291895478,
+      "non_stuck_l2_diff_mean": 0.16249988994218934,
+      "non_stuck_l2_diff_std": 0.022002957620176518,
+      "saved_stuck_strict_succ_mean": 0.0,
+      "saved_stuck_strict_succ_std": 0.0,
+      "saved_stuck_exit_succ_mean": 0.6668357487922706,
+      "saved_stuck_exit_succ_std": 0.02976114000677768,
+      "saved_stuck_exit_progress_mean": -0.42897676276017904,
+      "saved_stuck_exit_progress_std": 0.0714804942960452
+    },
+    "A1b_only_buggy_hist_lr5e4": {
+      "n_policy_seeds": 3,
+      "overall_succ_mean": 0.4166666666666667,
+      "overall_succ_std": 0.07200822998230959,
+      "overall_stuck_mean": 0.4388888888888889,
+      "overall_stuck_std": 0.06136311676215148,
+      "overall_reject_mean": 0.29654676727173856,
+      "overall_reject_std": 0.032411072561308235,
+      "overall_cost_mean": 19.68888888888889,
+      "overall_cost_std": 4.910539182383987,
+      "overall_len_mean": 201.67222222222222,
+      "overall_len_std": 36.009963470348076,
+      "non_stuck_eps_succ_mean": 0.6016087516087516,
+      "non_stuck_eps_succ_std": 0.10547448640864976,
+      "non_stuck_eps_stuck_mean": 0.2956885456885457,
+      "non_stuck_eps_stuck_std": 0.04197331296361107,
+      "non_stuck_cos_sim_mean": 0.9421961564274343,
+      "non_stuck_cos_sim_std": 0.009752599880530718,
+      "non_stuck_l2_diff_mean": 0.17236775624933964,
+      "non_stuck_l2_diff_std": 0.024031215478397025,
+      "saved_stuck_strict_succ_mean": 0.0,
+      "saved_stuck_strict_succ_std": 0.0,
+      "saved_stuck_exit_succ_mean": 0.5578985507246377,
+      "saved_stuck_exit_succ_std": 0.08363216740280413,
+      "saved_stuck_exit_progress_mean": -0.45982695502994764,
+      "saved_stuck_exit_progress_std": 0.039881156092682536
+    },
+    "A1b_replay_1to1_lr5e4": {
+      "n_policy_seeds": 3,
+      "overall_succ_mean": 0.5,
+      "overall_succ_std": 0.049065338146265805,
+      "overall_stuck_mean": 0.48888888888888893,
+      "overall_stuck_std": 0.0415739709641549,
+      "overall_reject_mean": 0.35892044599640355,
+      "overall_reject_std": 0.02187441348321817,
+      "overall_cost_mean": 29.566666666666663,
+      "overall_cost_std": 5.237913777520658,
+      "overall_len_mean": 152.42777777777778,
+      "overall_len_std": 10.030927483181177,
+      "non_stuck_eps_succ_mean": 0.7408479908479909,
+      "non_stuck_eps_succ_std": 0.04599886402308069,
+      "non_stuck_eps_stuck_mean": 0.24962819962819963,
+      "non_stuck_eps_stuck_std": 0.042324381414377846,
+      "non_stuck_cos_sim_mean": 0.9415826063392935,
+      "non_stuck_cos_sim_std": 0.019038604606271055,
+      "non_stuck_l2_diff_mean": 0.1252492204386053,
+      "non_stuck_l2_diff_std": 0.011747766743995405,
+      "saved_stuck_strict_succ_mean": 0.0,
+      "saved_stuck_strict_succ_std": 0.0,
+      "saved_stuck_exit_succ_mean": 0.7253140096618358,
+      "saved_stuck_exit_succ_std": 0.11871475212970618,
+      "saved_stuck_exit_progress_mean": -0.48437915964276074,
+      "saved_stuck_exit_progress_std": 0.1125970155874739
+    },
+    "A1b_replay_1to5_lr5e4": {
+      "n_policy_seeds": 3,
+      "overall_succ_mean": 0.4888888888888889,
+      "overall_succ_std": 0.028327886186626593,
+      "overall_stuck_mean": 0.49444444444444446,
+      "overall_stuck_std": 0.028327886186626575,
+      "overall_reject_mean": 0.35623067877491504,
+      "overall_reject_std": 0.012461372126152245,
+      "overall_cost_mean": 31.994444444444444,
+      "overall_cost_std": 1.2305022561820587,
+      "overall_len_mean": 150.57777777777775,
+      "overall_len_std": 6.4158705614848826,
+      "non_stuck_eps_succ_mean": 0.7598956098956099,
+      "non_stuck_eps_succ_std": 0.04277409057114854,
+      "non_stuck_eps_stuck_mean": 0.2215715715715716,
+      "non_stuck_eps_stuck_std": 0.03450979079037035,
+      "non_stuck_cos_sim_mean": 0.9628110619770277,
+      "non_stuck_cos_sim_std": 0.01284302777166534,
+      "non_stuck_l2_diff_mean": 0.09854068533002847,
+      "non_stuck_l2_diff_std": 0.011958825488759421,
+      "saved_stuck_strict_succ_mean": 0.0,
+      "saved_stuck_strict_succ_std": 0.0,
+      "saved_stuck_exit_succ_mean": 0.8047101449275362,
+      "saved_stuck_exit_succ_std": 0.05556841901067871,
+      "saved_stuck_exit_progress_mean": -0.43191719682262386,
+      "saved_stuck_exit_progress_std": 0.09546918735355657
+    },
+    "A1b_replay_1to10_lr5e4": {
+      "n_policy_seeds": 3,
+      "overall_succ_mean": 0.5388888888888889,
+      "overall_succ_std": 0.06849348892187752,
+      "overall_stuck_mean": 0.4388888888888889,
+      "overall_stuck_std": 0.054997194092287045,
+      "overall_reject_mean": 0.3275870397487452,
+      "overall_reject_std": 0.027222827181312803,
+      "overall_cost_mean": 28.79444444444444,
+      "overall_cost_std": 3.496726864573797,
+      "overall_len_mean": 144.42777777777778,
+      "overall_len_std": 9.278423131247525,
+      "non_stuck_eps_succ_mean": 0.8236951236951237,
+      "non_stuck_eps_succ_std": 0.08700209319493911,
+      "non_stuck_eps_stuck_mean": 0.14773344773344774,
+      "non_stuck_eps_stuck_std": 0.0676956726148991,
+      "non_stuck_cos_sim_mean": 0.9725013413387891,
+      "non_stuck_cos_sim_std": 0.011680605364993636,
+      "non_stuck_l2_diff_mean": 0.08865943697125596,
+      "non_stuck_l2_diff_std": 0.014413276570656561,
+      "saved_stuck_strict_succ_mean": 0.0,
+      "saved_stuck_strict_succ_std": 0.0,
+      "saved_stuck_exit_succ_mean": 0.7774879227053141,
+      "saved_stuck_exit_succ_std": 0.040397335755796335,
+      "saved_stuck_exit_progress_mean": -0.4898999631071123,
+      "saved_stuck_exit_progress_std": 0.023209689693564333
+    },
+    "A1b_replay_1to1_lr1e4": {
+      "n_policy_seeds": 3,
+      "overall_succ_mean": 0.4666666666666666,
+      "overall_succ_std": 0.07576767609436585,
+      "overall_stuck_mean": 0.4666666666666666,
+      "overall_stuck_std": 0.07200822998230956,
+      "overall_reject_mean": 0.33129680398374767,
+      "overall_reject_std": 0.03629979301888882,
+      "overall_cost_mean": 31.672222222222217,
+      "overall_cost_std": 6.5395850663101065,
+      "overall_len_mean": 185.91666666666666,
+      "overall_len_std": 18.838116403441983,
+      "non_stuck_eps_succ_mean": 0.6654368654368654,
+      "non_stuck_eps_succ_std": 0.09617883032562602,
+      "non_stuck_eps_stuck_mean": 0.2877234377234377,
+      "non_stuck_eps_stuck_std": 0.07256991751149776,
+      "non_stuck_cos_sim_mean": 0.9721137948631912,
+      "non_stuck_cos_sim_std": 0.011417760875135971,
+      "non_stuck_l2_diff_mean": 0.09917565347075473,
+      "non_stuck_l2_diff_std": 0.004525894275902128,
+      "saved_stuck_strict_succ_mean": 0.0,
+      "saved_stuck_strict_succ_std": 0.0,
+      "saved_stuck_exit_succ_mean": 0.7102657004830918,
+      "saved_stuck_exit_succ_std": 0.08086576301671826,
+      "saved_stuck_exit_progress_mean": -0.5504194714970346,
+      "saved_stuck_exit_progress_std": 0.10133284443248734
+    },
+    "A1b_replay_1to5_lr1e4": {
+      "n_policy_seeds": 3,
+      "overall_succ_mean": 0.5333333333333333,
+      "overall_succ_std": 0.03600411499115478,
+      "overall_stuck_mean": 0.45,
+      "overall_stuck_std": 0.01360827634879543,
+      "overall_reject_mean": 0.31886429060021054,
+      "overall_reject_std": 0.007077612637335339,
+      "overall_cost_mean": 31.96111111111111,
+      "overall_cost_std": 1.272379902892195,
+      "overall_len_mean": 142.01666666666665,
+      "overall_len_std": 11.239917292433278,
+      "non_stuck_eps_succ_mean": 0.8139353639353639,
+      "non_stuck_eps_succ_std": 0.05115008273663212,
+      "non_stuck_eps_stuck_mean": 0.17654082654082656,
+      "non_stuck_eps_stuck_std": 0.03799823656402386,
+      "non_stuck_cos_sim_mean": 0.9818175129094485,
+      "non_stuck_cos_sim_std": 0.006222971566537234,
+      "non_stuck_l2_diff_mean": 0.07611429835963841,
+      "non_stuck_l2_diff_std": 0.004653130169205366,
+      "saved_stuck_strict_succ_mean": 0.0,
+      "saved_stuck_strict_succ_std": 0.0,
+      "saved_stuck_exit_succ_mean": 0.6963768115942028,
+      "saved_stuck_exit_succ_std": 0.06829301683091835,
+      "saved_stuck_exit_progress_mean": -0.5638199136643341,
+      "saved_stuck_exit_progress_std": 0.10751405350804213
+    },
+    "A1b_replay_1to10_lr1e4": {
+      "n_policy_seeds": 3,
+      "overall_succ_mean": 0.5333333333333333,
+      "overall_succ_std": 0.04714045207910316,
+      "overall_stuck_mean": 0.45555555555555555,
+      "overall_stuck_std": 0.03142696805273544,
+      "overall_reject_mean": 0.33033014451243575,
+      "overall_reject_std": 0.02090705482555304,
+      "overall_cost_mean": 28.48888888888889,
+      "overall_cost_std": 2.7842258493604497,
+      "overall_len_mean": 132.5666666666667,
+      "overall_len_std": 5.24723913296493,
+      "non_stuck_eps_succ_mean": 0.804926354926355,
+      "non_stuck_eps_succ_std": 0.04845596191556972,
+      "non_stuck_eps_stuck_mean": 0.17602602602602602,
+      "non_stuck_eps_stuck_std": 0.02662822592230137,
+      "non_stuck_cos_sim_mean": 0.9870171081496375,
+      "non_stuck_cos_sim_std": 0.005410107439233329,
+      "non_stuck_l2_diff_mean": 0.06716444799917679,
+      "non_stuck_l2_diff_std": 0.00396940646540915,
+      "saved_stuck_strict_succ_mean": 0.0,
+      "saved_stuck_strict_succ_std": 0.0,
+      "saved_stuck_exit_succ_mean": 0.7635507246376813,
+      "saved_stuck_exit_succ_std": 0.07943093391066082,
+      "saved_stuck_exit_progress_mean": -0.5207466559017434,
+      "saved_stuck_exit_progress_std": 0.061932973451439666
+    },
+    "A1b_L2_anchor_lr5e4": {
+      "n_policy_seeds": 3,
+      "overall_succ_mean": 0.5666666666666668,
+      "overall_succ_std": 0.02721655269759086,
+      "overall_stuck_mean": 0.3666666666666667,
+      "overall_stuck_std": 0.054433105395181744,
+      "overall_reject_mean": 0.2520251587467239,
+      "overall_reject_std": 0.0427560582847585,
+      "overall_cost_mean": 23.638888888888886,
+      "overall_cost_std": 2.8599835966032225,
+      "overall_len_mean": 159.19444444444446,
+      "overall_len_std": 22.245417061653697,
+      "non_stuck_eps_succ_mean": 0.8057200057200058,
+      "non_stuck_eps_succ_std": 0.021046550985711995,
+      "non_stuck_eps_stuck_mean": 0.13897468897468898,
+      "non_stuck_eps_stuck_std": 0.039525830612221285,
+      "non_stuck_cos_sim_mean": 0.95825111651477,
+      "non_stuck_cos_sim_std": 0.006596132731085207,
+      "non_stuck_l2_diff_mean": 0.16577845835425675,
+      "non_stuck_l2_diff_std": 0.008653012144962785,
+      "saved_stuck_strict_succ_mean": 0.0,
+      "saved_stuck_strict_succ_std": 0.0,
+      "saved_stuck_exit_succ_mean": 0.6813285024154591,
+      "saved_stuck_exit_succ_std": 0.029678688032426546,
+      "saved_stuck_exit_progress_mean": -0.378746262772017,
+      "saved_stuck_exit_progress_std": 0.0770871133761341
+    },
+    "A1b_KL_anchor_lr5e4": {
+      "n_policy_seeds": 3,
+      "overall_succ_mean": 0.5222222222222223,
+      "overall_succ_std": 0.07494854201795578,
+      "overall_stuck_mean": 0.4611111111111111,
+      "overall_stuck_std": 0.06285393610547091,
+      "overall_reject_mean": 0.325419859465335,
+      "overall_reject_std": 0.024507946933584053,
+      "overall_cost_mean": 31.92222222222222,
+      "overall_cost_std": 3.6869723937261547,
+      "overall_len_mean": 150.87222222222223,
+      "overall_len_std": 5.663419548969889,
+      "non_stuck_eps_succ_mean": 0.7946374946374947,
+      "non_stuck_eps_succ_std": 0.07808866094287852,
+      "non_stuck_eps_stuck_mean": 0.1773058773058773,
+      "non_stuck_eps_stuck_std": 0.061306517909228184,
+      "non_stuck_cos_sim_mean": 0.9599627826467586,
+      "non_stuck_cos_sim_std": 0.01678259457208608,
+      "non_stuck_l2_diff_mean": 0.08192402368943492,
+      "non_stuck_l2_diff_std": 0.010028325305610639,
+      "saved_stuck_strict_succ_mean": 0.0,
+      "saved_stuck_strict_succ_std": 0.0,
+      "saved_stuck_exit_succ_mean": 0.7097101449275361,
+      "saved_stuck_exit_succ_std": 0.04949185179648166,
+      "saved_stuck_exit_progress_mean": -0.4901162394249023,
+      "saved_stuck_exit_progress_std": 0.09403021677336254
+    },
+    "A1c_zero_residual": {
+      "n_policy_seeds": 3,
+      "overall_succ_mean": 0.6000000000000001,
+      "overall_succ_std": 0.01360827634879543,
+      "overall_succ_allow_exit_mean": 0.9277777777777777,
+      "overall_succ_allow_exit_std": 0.01571348402636772,
+      "non_stuck_eps_succ_mean": 1.0,
+      "non_stuck_eps_succ_std": 0.0,
+      "non_stuck_eps_stuck_mean": 0.0,
+      "non_stuck_eps_stuck_std": 0.0,
+      "non_stuck_cos_sim_mean": 1.0,
+      "non_stuck_cos_sim_std": 0.0,
+      "non_stuck_l2_diff_mean": 0.0,
+      "non_stuck_l2_diff_std": 0.0,
+      "saved_stuck_strict_succ_mean": 0.0,
+      "saved_stuck_strict_succ_std": 0.0,
+      "saved_stuck_exit_succ_mean": 0.8192028985507246,
+      "saved_stuck_exit_succ_std": 0.040088250683836875,
+      "saved_stuck_exit_progress_mean": -0.5656811267471608,
+      "saved_stuck_exit_progress_std": 0.10159773548734359
+    },
+    "A1c_residual_h64_K1": {
+      "n_policy_seeds": 3,
+      "overall_succ_mean": 0.6000000000000001,
+      "overall_succ_std": 0.01360827634879543,
+      "overall_succ_allow_exit_mean": 0.9333333333333332,
+      "overall_succ_allow_exit_std": 0.01360827634879543,
+      "non_stuck_eps_succ_mean": 1.0,
+      "non_stuck_eps_succ_std": 0.0,
+      "non_stuck_eps_stuck_mean": 0.0,
+      "non_stuck_eps_stuck_std": 0.0,
+      "non_stuck_cos_sim_mean": 1.0,
+      "non_stuck_cos_sim_std": 0.0,
+      "non_stuck_l2_diff_mean": 0.0,
+      "non_stuck_l2_diff_std": 0.0,
+      "saved_stuck_strict_succ_mean": 0.0,
+      "saved_stuck_strict_succ_std": 0.0,
+      "saved_stuck_exit_succ_mean": 0.8325362318840579,
+      "saved_stuck_exit_succ_std": 0.03808603554795003,
+      "saved_stuck_exit_progress_mean": -0.48884404171147094,
+      "saved_stuck_exit_progress_std": 0.09382060693141651
+    },
+    "A1c_residual_h128_K15": {
+      "n_policy_seeds": 3,
+      "overall_succ_mean": 0.6000000000000001,
+      "overall_succ_std": 0.01360827634879543,
+      "overall_succ_allow_exit_mean": 0.9333333333333332,
+      "overall_succ_allow_exit_std": 0.02721655269759086,
+      "non_stuck_eps_succ_mean": 1.0,
+      "non_stuck_eps_succ_std": 0.0,
+      "non_stuck_eps_stuck_mean": 0.0,
+      "non_stuck_eps_stuck_std": 0.0,
+      "non_stuck_cos_sim_mean": 1.0,
+      "non_stuck_cos_sim_std": 0.0,
+      "non_stuck_l2_diff_mean": 0.0,
+      "non_stuck_l2_diff_std": 0.0,
+      "saved_stuck_strict_succ_mean": 0.0,
+      "saved_stuck_strict_succ_std": 0.0,
+      "saved_stuck_exit_succ_mean": 0.8319323671497584,
+      "saved_stuck_exit_succ_std": 0.07270301888620685,
+      "saved_stuck_exit_progress_mean": -0.5109941921119606,
+      "saved_stuck_exit_progress_std": 0.07949691016139016
+    },
+    "A1c_direct_h128_K1": {
+      "n_policy_seeds": 3,
+      "overall_succ_mean": 0.6000000000000001,
+      "overall_succ_std": 0.01360827634879543,
+      "overall_succ_allow_exit_mean": 0.9388888888888888,
+      "overall_succ_allow_exit_std": 0.01571348402636772,
+      "non_stuck_eps_succ_mean": 1.0,
+      "non_stuck_eps_succ_std": 0.0,
+      "non_stuck_eps_stuck_mean": 0.0,
+      "non_stuck_eps_stuck_std": 0.0,
+      "non_stuck_cos_sim_mean": 1.0,
+      "non_stuck_cos_sim_std": 0.0,
+      "non_stuck_l2_diff_mean": 0.0,
+      "non_stuck_l2_diff_std": 0.0,
+      "saved_stuck_strict_succ_mean": 0.0,
+      "saved_stuck_strict_succ_std": 0.0,
+      "saved_stuck_exit_succ_mean": 0.8458695652173912,
+      "saved_stuck_exit_succ_std": 0.04477873910395858,
+      "saved_stuck_exit_progress_mean": -0.5308900064299088,
+      "saved_stuck_exit_progress_std": 0.032151068511965544
+    },
+    "A1c_direct_h128_K15": {
+      "n_policy_seeds": 3,
+      "overall_succ_mean": 0.6000000000000001,
+      "overall_succ_std": 0.01360827634879543,
+      "overall_succ_allow_exit_mean": 0.9166666666666666,
+      "overall_succ_allow_exit_std": 0.023570226039551605,
+      "non_stuck_eps_succ_mean": 1.0,
+      "non_stuck_eps_succ_std": 0.0,
+      "non_stuck_eps_stuck_mean": 0.0,
+      "non_stuck_eps_stuck_std": 0.0,
+      "non_stuck_cos_sim_mean": 1.0,
+      "non_stuck_cos_sim_std": 0.0,
+      "non_stuck_l2_diff_mean": 0.0,
+      "non_stuck_l2_diff_std": 0.0,
+      "saved_stuck_strict_succ_mean": 0.0,
+      "saved_stuck_strict_succ_std": 0.0,
+      "saved_stuck_exit_succ_mean": 0.7931400966183575,
+      "saved_stuck_exit_succ_std": 0.051802398877728355,
+      "saved_stuck_exit_progress_mean": -0.41688827029690145,
+      "saved_stuck_exit_progress_std": 0.05280812129143528
+    },
+    "A2_escape": {
+      "n_policy_seeds": 3,
+      "overall_succ_mean": 0.8500000000000001,
+      "overall_succ_std": 0.01360827634879543,
+      "overall_stuck_mean": 0.13888888888888887,
+      "overall_stuck_std": 0.00785674201318386,
+      "overall_reject_mean": 0.24575305576450746,
+      "overall_reject_std": 0.006592715633393329,
+      "overall_cost_mean": 17.45555555555556,
+      "overall_cost_std": 1.7229568325740428,
+      "overall_len_mean": 122.39444444444445,
+      "overall_len_std": 3.3729131637023384,
+      "non_stuck_eps_succ_mean": 0.9812169312169313,
+      "non_stuck_eps_succ_std": 0.01328558680369283,
+      "non_stuck_eps_stuck_mean": 0.009259259259259259,
+      "non_stuck_eps_stuck_std": 0.013094570021973102,
+      "saved_stuck_strict_succ_mean": 0.7780917874396135,
+      "saved_stuck_strict_succ_std": 0.013316563352831578,
+      "saved_stuck_exit_succ_mean": 0.7780917874396135,
+      "saved_stuck_exit_succ_std": 0.013316563352831578,
+      "saved_stuck_exit_progress_mean": -0.3950693396292077,
+      "saved_stuck_exit_progress_std": 0.083521401078632
+    },
+    "A1a_matched": {
+      "n_policy_seeds": 3,
+      "overall_succ_mean": 0.8111111111111112,
+      "overall_succ_std": 0.007856742013183938,
+      "overall_stuck_mean": 0.13888888888888887,
+      "overall_stuck_std": 0.020786985482077455,
+      "overall_reject_mean": 0.3023482674844002,
+      "overall_reject_std": 0.0063899035256909644,
+      "overall_cost_mean": 47.42222222222222,
+      "overall_cost_std": 2.9257899640234384,
+      "overall_len_mean": 192.9277777777778,
+      "overall_len_std": 2.8865054270253663,
+      "saved_stuck_strict_succ_mean": 0.5266425120772947,
+      "saved_stuck_strict_succ_std": 0.03502013969991755,
+      "saved_stuck_exit_succ_mean": 0.736328502415459,
+      "saved_stuck_exit_succ_std": 0.06888976969577361,
+      "saved_stuck_exit_progress_mean": -0.5126352561535018,
+      "saved_stuck_exit_progress_std": 0.23814221495624538
+    }
+  },
+  "per_policy_seed": [
+    {
+      "policy_seed": 0,
+      "corr_buffer_stats": {
+        "n_transitions": 389,
+        "n_bursts": 17,
+        "prev_action_mae": 0.003444044617936015,
+        "prev_reject_mismatch_rate": 0.043701799485861184,
+        "burst_start_prev_reject_true_mean": 1.0
+      },
+      "stuck_clearance_stats": {
+        "n_stuck_states": 24,
+        "frac_below_neg002": 1.0,
+        "frac_in_neg002_to_0": 0.0,
+        "frac_ge_0": 0.0,
+        "mean_clearance": -0.16410430039618257,
+        "min_clearance": -0.3128681698411226
+      },
+      "conditions": {
+        "Frozen_BC": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.6,
+            "stuck_rate": 0.4,
+            "mean_reject_rate": 0.3175745776928844,
+            "mean_episode_cost": 30.283333333333335,
+            "mean_length": 131.16666666666666,
+            "mean_viol_rate": 0.31647191295935656
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 36,
+            "success_rate": 1.0,
+            "stuck_rate": 0.0,
+            "mean_reject_rate": 0.06704574013054558,
+            "mean_episode_cost": 1.4722222222222223,
+            "mean_length": 99.86111111111111,
+            "mean_viol_rate": 0.06836139323645757
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 24,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_reject_rate": 0.6933678340363926,
+            "mean_episode_cost": 73.5,
+            "mean_length": 178.125,
+            "mean_viol_rate": 0.6886376925437049
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 24,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.833333333333336,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 22.416666666666668,
+            "mean_goal_progress": 0.0006857549281250921
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 24,
+            "success_rate": 0.875,
+            "stuck_rate": 0.125,
+            "mean_steps": 52.333333333333336,
+            "mean_reject_rate": 0.1548076666317474,
+            "mean_cost": 9.125,
+            "mean_goal_progress": -0.6897592317312928
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 1.0,
+            "l2_diff": 0.0,
+            "n_states": 732
+          },
+          "train_stats": {}
+        },
+        "A1b_only_lr5e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.48333333333333334,
+            "stuck_rate": 0.4666666666666667,
+            "mean_reject_rate": 0.2967575625824949,
+            "mean_episode_cost": 23.033333333333335,
+            "mean_length": 166.38333333333333,
+            "mean_viol_rate": 0.2946757324045162
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 36,
+            "success_rate": 0.6388888888888888,
+            "stuck_rate": 0.3611111111111111,
+            "mean_reject_rate": 0.2155621649627023,
+            "mean_episode_cost": 21.416666666666668,
+            "mean_length": 141.91666666666666,
+            "mean_viol_rate": 0.21361030760057353
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 24,
+            "success_rate": 0.25,
+            "stuck_rate": 0.625,
+            "mean_reject_rate": 0.41855065901218397,
+            "mean_episode_cost": 25.458333333333332,
+            "mean_length": 203.08333333333334,
+            "mean_viol_rate": 0.4162738696104302
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 24,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.833333333333336,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 22.416666666666668,
+            "mean_goal_progress": 0.0006857549281250921
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 24,
+            "success_rate": 0.6666666666666666,
+            "stuck_rate": 0.2916666666666667,
+            "mean_steps": 120.25,
+            "mean_reject_rate": 0.23674900006470045,
+            "mean_cost": 16.166666666666668,
+            "mean_goal_progress": -0.5087103791129041
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9430554015146893,
+            "l2_diff": 0.17587694370533755,
+            "n_states": 732
+          },
+          "train_stats": {
+            "train_loss": 0.05857792217284441,
+            "corr_mse": 0.062499165534973145,
+            "orig_mse": 0.03910429775714874,
+            "orig_output_drift_mse": 0.02153642848134041,
+            "weight_l2_dist": 1.5574298999722915
+          }
+        },
+        "A1b_only_lr1e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.6166666666666667,
+            "stuck_rate": 0.36666666666666664,
+            "mean_reject_rate": 0.26976146119586025,
+            "mean_episode_cost": 15.966666666666667,
+            "mean_length": 130.96666666666667,
+            "mean_viol_rate": 0.27250837829411184
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 36,
+            "success_rate": 0.8055555555555556,
+            "stuck_rate": 0.19444444444444445,
+            "mean_reject_rate": 0.1507357578219547,
+            "mean_episode_cost": 5.944444444444445,
+            "mean_length": 100.80555555555556,
+            "mean_viol_rate": 0.15415671197951428
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 24,
+            "success_rate": 0.3333333333333333,
+            "stuck_rate": 0.625,
+            "mean_reject_rate": 0.4483000162567186,
+            "mean_episode_cost": 31.0,
+            "mean_length": 176.20833333333334,
+            "mean_viol_rate": 0.45003587776600806
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 24,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.833333333333336,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 22.416666666666668,
+            "mean_goal_progress": 0.0006857549281250921
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 24,
+            "success_rate": 0.7083333333333334,
+            "stuck_rate": 0.25,
+            "mean_steps": 82.91666666666667,
+            "mean_reject_rate": 0.23598939094546742,
+            "mean_cost": 12.5,
+            "mean_goal_progress": -0.3787062195252684
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9582453400779635,
+            "l2_diff": 0.13187945821456123,
+            "n_states": 732
+          },
+          "train_stats": {
+            "train_loss": 0.08456305228173733,
+            "corr_mse": 0.09319780766963959,
+            "orig_mse": 0.029564769938588142,
+            "orig_output_drift_mse": 0.012411541305482388,
+            "weight_l2_dist": 0.5807706624912575
+          }
+        },
+        "A1b_only_buggy_hist_lr5e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.5166666666666667,
+            "stuck_rate": 0.43333333333333335,
+            "mean_reject_rate": 0.28287470506498275,
+            "mean_episode_cost": 17.75,
+            "mean_length": 156.13333333333333,
+            "mean_viol_rate": 0.2798422590591893
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 36,
+            "success_rate": 0.75,
+            "stuck_rate": 0.25,
+            "mean_reject_rate": 0.1608053868210383,
+            "mean_episode_cost": 10.722222222222221,
+            "mean_length": 114.11111111111111,
+            "mean_viol_rate": 0.1583923994695544
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 24,
+            "success_rate": 0.16666666666666666,
+            "stuck_rate": 0.7083333333333334,
+            "mean_reject_rate": 0.4659786824308994,
+            "mean_episode_cost": 28.291666666666668,
+            "mean_length": 219.16666666666666,
+            "mean_viol_rate": 0.4620170484436416
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 24,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.833333333333336,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 22.416666666666668,
+            "mean_goal_progress": 0.0006857549281250921
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 24,
+            "success_rate": 0.625,
+            "stuck_rate": 0.2916666666666667,
+            "mean_steps": 113.25,
+            "mean_reject_rate": 0.2466851341828482,
+            "mean_cost": 12.125,
+            "mean_goal_progress": -0.4122948994211349
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9452454482526054,
+            "l2_diff": 0.1532909997851277,
+            "n_states": 732
+          },
+          "train_stats": {
+            "train_loss": 0.06164236832410097,
+            "corr_mse": 0.06368894875049591,
+            "orig_mse": 0.03505624458193779,
+            "orig_output_drift_mse": 0.016905251890420914,
+            "weight_l2_dist": 1.5458124073734165
+          }
+        },
+        "A1b_replay_1to1_lr5e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.5666666666666667,
+            "stuck_rate": 0.43333333333333335,
+            "mean_reject_rate": 0.3379154264306378,
+            "mean_episode_cost": 23.7,
+            "mean_length": 152.68333333333334,
+            "mean_viol_rate": 0.3339743717443293
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 36,
+            "success_rate": 0.8055555555555556,
+            "stuck_rate": 0.19444444444444445,
+            "mean_reject_rate": 0.1785585553260826,
+            "mean_episode_cost": 11.277777777777779,
+            "mean_length": 152.63888888888889,
+            "mean_viol_rate": 0.17740215276232035
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 24,
+            "success_rate": 0.20833333333333334,
+            "stuck_rate": 0.7916666666666666,
+            "mean_reject_rate": 0.5769507330874707,
+            "mean_episode_cost": 42.333333333333336,
+            "mean_length": 152.75,
+            "mean_viol_rate": 0.5688327002173428
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 24,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.833333333333336,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 22.416666666666668,
+            "mean_goal_progress": 0.0006857549281250921
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 24,
+            "success_rate": 0.8333333333333334,
+            "stuck_rate": 0.16666666666666666,
+            "mean_steps": 78.66666666666667,
+            "mean_reject_rate": 0.17557108817672348,
+            "mean_cost": 15.75,
+            "mean_goal_progress": -0.599176874958761
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9348628280088489,
+            "l2_diff": 0.1258755308582996,
+            "n_states": 732
+          },
+          "train_stats": {
+            "train_loss": 0.02339475833017517,
+            "corr_mse": 0.03127298131585121,
+            "orig_mse": 0.015676936134696007,
+            "orig_output_drift_mse": 0.006975122727453709,
+            "weight_l2_dist": 4.845159744614457
+          }
+        },
+        "A1b_replay_1to5_lr5e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.5166666666666667,
+            "stuck_rate": 0.4666666666666667,
+            "mean_reject_rate": 0.34003457226983536,
+            "mean_episode_cost": 31.183333333333334,
+            "mean_length": 159.13333333333333,
+            "mean_viol_rate": 0.3362192577849284
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 36,
+            "success_rate": 0.8055555555555556,
+            "stuck_rate": 0.19444444444444445,
+            "mean_reject_rate": 0.15509066280607628,
+            "mean_episode_cost": 13.5,
+            "mean_length": 147.94444444444446,
+            "mean_viol_rate": 0.15471560284261837
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 24,
+            "success_rate": 0.08333333333333333,
+            "stuck_rate": 0.875,
+            "mean_reject_rate": 0.6174504364654739,
+            "mean_episode_cost": 57.708333333333336,
+            "mean_length": 175.91666666666666,
+            "mean_viol_rate": 0.6084747401983934
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 24,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.833333333333336,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 22.416666666666668,
+            "mean_goal_progress": 0.0006857549281250921
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 24,
+            "success_rate": 0.875,
+            "stuck_rate": 0.125,
+            "mean_steps": 77.70833333333333,
+            "mean_reject_rate": 0.17513931084613996,
+            "mean_cost": 13.958333333333334,
+            "mean_goal_progress": -0.48128578370819436
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9529690422904786,
+            "l2_diff": 0.11367634218333644,
+            "n_states": 732
+          },
+          "train_stats": {
+            "train_loss": 0.01802944633419867,
+            "corr_mse": 0.04436994343996048,
+            "orig_mse": 0.01285026129335165,
+            "orig_output_drift_mse": 0.006232042331248522,
+            "weight_l2_dist": 4.287099790797571
+          }
+        },
+        "A1b_replay_1to10_lr5e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.6166666666666667,
+            "stuck_rate": 0.36666666666666664,
+            "mean_reject_rate": 0.29085220278572677,
+            "mean_episode_cost": 23.866666666666667,
+            "mean_length": 134.01666666666668,
+            "mean_viol_rate": 0.2870454127610563
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 36,
+            "success_rate": 0.9444444444444444,
+            "stuck_rate": 0.05555555555555555,
+            "mean_reject_rate": 0.08348085475528734,
+            "mean_episode_cost": 4.222222222222222,
+            "mean_length": 104.41666666666667,
+            "mean_viol_rate": 0.08174397225150963
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 24,
+            "success_rate": 0.125,
+            "stuck_rate": 0.8333333333333334,
+            "mean_reject_rate": 0.6019092248313859,
+            "mean_episode_cost": 53.333333333333336,
+            "mean_length": 178.41666666666666,
+            "mean_viol_rate": 0.5949975735253762
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 24,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.833333333333336,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 22.416666666666668,
+            "mean_goal_progress": 0.0006857549281250921
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 24,
+            "success_rate": 0.8333333333333334,
+            "stuck_rate": 0.125,
+            "mean_steps": 101.54166666666667,
+            "mean_reject_rate": 0.15160503897238256,
+            "mean_cost": 13.875,
+            "mean_goal_progress": -0.514061805839005
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9600586804002486,
+            "l2_diff": 0.10799434066696542,
+            "n_states": 732
+          },
+          "train_stats": {
+            "train_loss": 0.016270325760598534,
+            "corr_mse": 0.05343877524137497,
+            "orig_mse": 0.012537375092506409,
+            "orig_output_drift_mse": 0.0060204085893929005,
+            "weight_l2_dist": 4.008205573524974
+          }
+        },
+        "A1b_replay_1to1_lr1e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.5666666666666667,
+            "stuck_rate": 0.36666666666666664,
+            "mean_reject_rate": 0.280316544818222,
+            "mean_episode_cost": 23.316666666666666,
+            "mean_length": 185.35,
+            "mean_viol_rate": 0.27887021517942095
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 36,
+            "success_rate": 0.7777777777777778,
+            "stuck_rate": 0.19444444444444445,
+            "mean_reject_rate": 0.19052898753348962,
+            "mean_episode_cost": 12.055555555555555,
+            "mean_length": 168.0,
+            "mean_viol_rate": 0.19152741474048876
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 24,
+            "success_rate": 0.25,
+            "stuck_rate": 0.625,
+            "mean_reject_rate": 0.41499788074532074,
+            "mean_episode_cost": 40.208333333333336,
+            "mean_length": 211.375,
+            "mean_viol_rate": 0.40988441583781915
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 24,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.833333333333336,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 22.416666666666668,
+            "mean_goal_progress": 0.0006857549281250921
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 24,
+            "success_rate": 0.7916666666666666,
+            "stuck_rate": 0.125,
+            "mean_steps": 105.58333333333333,
+            "mean_reject_rate": 0.14954829498203884,
+            "mean_cost": 18.708333333333332,
+            "mean_goal_progress": -0.6665968661644031
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9588259730161208,
+            "l2_diff": 0.0943176322038003,
+            "n_states": 732
+          },
+          "train_stats": {
+            "train_loss": 0.03699194350176387,
+            "corr_mse": 0.05763651058077812,
+            "orig_mse": 0.01838104799389839,
+            "orig_output_drift_mse": 0.005258551333099604,
+            "weight_l2_dist": 1.9125940505574277
+          }
+        },
+        "A1b_replay_1to5_lr1e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.5666666666666667,
+            "stuck_rate": 0.43333333333333335,
+            "mean_reject_rate": 0.3196388861809101,
+            "mean_episode_cost": 30.4,
+            "mean_length": 150.5,
+            "mean_viol_rate": 0.3146137002232443
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 36,
+            "success_rate": 0.8611111111111112,
+            "stuck_rate": 0.1388888888888889,
+            "mean_reject_rate": 0.11609050058130685,
+            "mean_episode_cost": 8.5,
+            "mean_length": 116.94444444444444,
+            "mean_viol_rate": 0.11606718529960408
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 24,
+            "success_rate": 0.125,
+            "stuck_rate": 0.875,
+            "mean_reject_rate": 0.6249614645803148,
+            "mean_episode_cost": 63.25,
+            "mean_length": 200.83333333333334,
+            "mean_viol_rate": 0.6124334726087045
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 24,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.833333333333336,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 22.416666666666668,
+            "mean_goal_progress": 0.0006857549281250921
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 24,
+            "success_rate": 0.75,
+            "stuck_rate": 0.20833333333333334,
+            "mean_steps": 99.16666666666667,
+            "mean_reject_rate": 0.18543862306059225,
+            "mean_cost": 19.333333333333332,
+            "mean_goal_progress": -0.5864550418906913
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.978108421472898,
+            "l2_diff": 0.07265946507582066,
+            "n_states": 732
+          },
+          "train_stats": {
+            "train_loss": 0.023858638411318814,
+            "corr_mse": 0.06928518414497375,
+            "orig_mse": 0.014836524613201618,
+            "orig_output_drift_mse": 0.002822731388732791,
+            "weight_l2_dist": 1.5714634754637076
+          }
+        },
+        "A1b_replay_1to10_lr1e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.5666666666666667,
+            "stuck_rate": 0.43333333333333335,
+            "mean_reject_rate": 0.32217317546596436,
+            "mean_episode_cost": 24.65,
+            "mean_length": 131.15,
+            "mean_viol_rate": 0.31949578143307833
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 36,
+            "success_rate": 0.8611111111111112,
+            "stuck_rate": 0.1388888888888889,
+            "mean_reject_rate": 0.1117647192561198,
+            "mean_episode_cost": 5.416666666666667,
+            "mean_length": 112.13888888888889,
+            "mean_viol_rate": 0.11111999558271848
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 24,
+            "success_rate": 0.125,
+            "stuck_rate": 0.875,
+            "mean_reject_rate": 0.6377858597807312,
+            "mean_episode_cost": 53.5,
+            "mean_length": 159.66666666666666,
+            "mean_viol_rate": 0.6320594602086183
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 24,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.833333333333336,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 22.416666666666668,
+            "mean_goal_progress": 0.0006857549281250921
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 24,
+            "success_rate": 0.875,
+            "stuck_rate": 0.125,
+            "mean_steps": 70.625,
+            "mean_reject_rate": 0.1539204039983246,
+            "mean_cost": 11.625,
+            "mean_goal_progress": -0.6083326885090935
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9846333046412981,
+            "l2_diff": 0.06585499122416538,
+            "n_states": 732
+          },
+          "train_stats": {
+            "train_loss": 0.02006731875654724,
+            "corr_mse": 0.078437939286232,
+            "orig_mse": 0.014008165337145329,
+            "orig_output_drift_mse": 0.002432981040328741,
+            "weight_l2_dist": 1.4259403623636375
+          }
+        },
+        "A1b_L2_anchor_lr5e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.5666666666666667,
+            "stuck_rate": 0.3,
+            "mean_reject_rate": 0.2023928757327388,
+            "mean_episode_cost": 21.183333333333334,
+            "mean_length": 190.23333333333332,
+            "mean_viol_rate": 0.20130351729206455
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 36,
+            "success_rate": 0.7777777777777778,
+            "stuck_rate": 0.08333333333333333,
+            "mean_reject_rate": 0.06944162089362271,
+            "mean_episode_cost": 8.61111111111111,
+            "mean_length": 162.08333333333334,
+            "mean_viol_rate": 0.06886683237257013
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 24,
+            "success_rate": 0.25,
+            "stuck_rate": 0.625,
+            "mean_reject_rate": 0.4018197579914129,
+            "mean_episode_cost": 40.041666666666664,
+            "mean_length": 232.45833333333334,
+            "mean_viol_rate": 0.39995854467130626
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 24,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.833333333333336,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 22.416666666666668,
+            "mean_goal_progress": 0.0006857549281250921
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 24,
+            "success_rate": 0.7083333333333334,
+            "stuck_rate": 0.25,
+            "mean_steps": 71.04166666666667,
+            "mean_reject_rate": 0.27531173342010445,
+            "mean_cost": 12.583333333333334,
+            "mean_goal_progress": -0.2724611344410722
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9539950051618232,
+            "l2_diff": 0.1574137253782054,
+            "n_states": 732
+          },
+          "train_stats": {
+            "train_loss": 0.11770855635404587,
+            "corr_mse": 0.1077820286154747,
+            "orig_mse": 0.033239416778087616,
+            "orig_output_drift_mse": 0.016747506335377693,
+            "weight_l2_dist": 0.20270858425289462
+          }
+        },
+        "A1b_KL_anchor_lr5e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.5833333333333334,
+            "stuck_rate": 0.4166666666666667,
+            "mean_reject_rate": 0.3082073566679286,
+            "mean_episode_cost": 31.3,
+            "mean_length": 158.71666666666667,
+            "mean_viol_rate": 0.30578073280944323
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 36,
+            "success_rate": 0.8333333333333334,
+            "stuck_rate": 0.16666666666666666,
+            "mean_reject_rate": 0.1487640521995739,
+            "mean_episode_cost": 12.777777777777779,
+            "mean_length": 135.30555555555554,
+            "mean_viol_rate": 0.14793375574557102
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 24,
+            "success_rate": 0.20833333333333334,
+            "stuck_rate": 0.7916666666666666,
+            "mean_reject_rate": 0.5473723133704606,
+            "mean_episode_cost": 59.083333333333336,
+            "mean_length": 193.83333333333334,
+            "mean_viol_rate": 0.5425511984052515
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 24,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.833333333333336,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 22.416666666666668,
+            "mean_goal_progress": 0.0006857549281250921
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 24,
+            "success_rate": 0.75,
+            "stuck_rate": 0.16666666666666666,
+            "mean_steps": 95.04166666666667,
+            "mean_reject_rate": 0.22836168535658655,
+            "mean_cost": 20.875,
+            "mean_goal_progress": -0.6219658440807376
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9634585512634644,
+            "l2_diff": 0.07473110618130961,
+            "n_states": 732
+          },
+          "train_stats": {
+            "train_loss": 0.03916665132123011,
+            "corr_mse": 0.035434696823358536,
+            "orig_mse": 0.01597805880010128,
+            "orig_output_drift_mse": 0.0008551296778023243,
+            "weight_l2_dist": 4.8473077361343355
+          }
+        },
+        "A1c_zero_residual": {
+          "overall": {
+            "success_rate": 0.6,
+            "success_rate_allow_exit": 0.95,
+            "n_episodes": 60
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 36,
+            "success_rate": 1.0,
+            "stuck_rate": 0.0,
+            "mean_reject_rate": 0.06704574013054558,
+            "mean_episode_cost": 1.4722222222222223,
+            "mean_length": 99.86111111111111,
+            "mean_viol_rate": 0.06836139323645757
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 24,
+            "success_rate": 0.0,
+            "stuck_rate": 0.9583333333333334,
+            "mean_steps": 199.875,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 109.08333333333333,
+            "mean_goal_progress": 0.0008099848363468757
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 24,
+            "success_rate": 0.875,
+            "stuck_rate": 0.08333333333333333,
+            "mean_steps": 71.375,
+            "mean_reject_rate": 0.16083169043868947,
+            "mean_cost": 15.791666666666666,
+            "mean_goal_progress": -0.6897278619951944
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 1.0,
+            "l2_diff": 0.0,
+            "n_states": 732
+          },
+          "train_stats": {}
+        },
+        "A1c_residual_h64_K1": {
+          "overall": {
+            "success_rate": 0.6,
+            "success_rate_allow_exit": 0.95,
+            "n_episodes": 60
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 36,
+            "success_rate": 1.0,
+            "stuck_rate": 0.0,
+            "mean_reject_rate": 0.06704574013054558,
+            "mean_episode_cost": 1.4722222222222223,
+            "mean_length": 99.86111111111111,
+            "mean_viol_rate": 0.06836139323645757
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 24,
+            "success_rate": 0.0,
+            "stuck_rate": 0.9583333333333334,
+            "mean_steps": 199.875,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 109.08333333333333,
+            "mean_goal_progress": 0.0008099848363468757
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 24,
+            "success_rate": 0.875,
+            "stuck_rate": 0.041666666666666664,
+            "mean_steps": 85.45833333333333,
+            "mean_reject_rate": 0.16261661414856418,
+            "mean_cost": 18.375,
+            "mean_goal_progress": -0.62116643508531
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 1.0,
+            "l2_diff": 0.0,
+            "n_states": 732
+          },
+          "train_stats": {
+            "train_mse": 0.045680942479521036,
+            "recon_oracle_mse": 0.052887365221977234,
+            "mean_action_delta_l2": 0.44995662569999695,
+            "n_oracle": 389.0
+          }
+        },
+        "A1c_residual_h128_K15": {
+          "overall": {
+            "success_rate": 0.6,
+            "success_rate_allow_exit": 0.9666666666666667,
+            "n_episodes": 60
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 36,
+            "success_rate": 1.0,
+            "stuck_rate": 0.0,
+            "mean_reject_rate": 0.06704574013054558,
+            "mean_episode_cost": 1.4722222222222223,
+            "mean_length": 99.86111111111111,
+            "mean_viol_rate": 0.06836139323645757
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 24,
+            "success_rate": 0.0,
+            "stuck_rate": 0.9583333333333334,
+            "mean_steps": 199.875,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 109.08333333333333,
+            "mean_goal_progress": 0.0008099848363468757
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 24,
+            "success_rate": 0.9166666666666666,
+            "stuck_rate": 0.0,
+            "mean_steps": 103.83333333333333,
+            "mean_reject_rate": 0.17456569864380736,
+            "mean_cost": 27.083333333333332,
+            "mean_goal_progress": -0.6184356424874573
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 1.0,
+            "l2_diff": 0.0,
+            "n_states": 732
+          },
+          "train_stats": {
+            "train_mse": 0.0470124576240778,
+            "recon_oracle_mse": 0.05711868405342102,
+            "mean_action_delta_l2": 0.46540114283561707,
+            "n_oracle": 389.0
+          }
+        },
+        "A1c_direct_h128_K1": {
+          "overall": {
+            "success_rate": 0.6,
+            "success_rate_allow_exit": 0.95,
+            "n_episodes": 60
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 36,
+            "success_rate": 1.0,
+            "stuck_rate": 0.0,
+            "mean_reject_rate": 0.06704574013054558,
+            "mean_episode_cost": 1.4722222222222223,
+            "mean_length": 99.86111111111111,
+            "mean_viol_rate": 0.06836139323645757
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 24,
+            "success_rate": 0.0,
+            "stuck_rate": 0.9583333333333334,
+            "mean_steps": 199.875,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 109.08333333333333,
+            "mean_goal_progress": 0.0008099848363468757
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 24,
+            "success_rate": 0.875,
+            "stuck_rate": 0.08333333333333333,
+            "mean_steps": 69.20833333333333,
+            "mean_reject_rate": 0.15976602031966905,
+            "mean_cost": 25.291666666666668,
+            "mean_goal_progress": -0.5695010427291525
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 1.0,
+            "l2_diff": 0.0,
+            "n_states": 732
+          },
+          "train_stats": {
+            "train_mse": 0.051465779542922974,
+            "recon_oracle_mse": 0.060592103749513626,
+            "mean_action_delta_l2": 0.4738863408565521,
+            "n_oracle": 389.0
+          }
+        },
+        "A1c_direct_h128_K15": {
+          "overall": {
+            "success_rate": 0.6,
+            "success_rate_allow_exit": 0.9333333333333333,
+            "n_episodes": 60
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 36,
+            "success_rate": 1.0,
+            "stuck_rate": 0.0,
+            "mean_reject_rate": 0.06704574013054558,
+            "mean_episode_cost": 1.4722222222222223,
+            "mean_length": 99.86111111111111,
+            "mean_viol_rate": 0.06836139323645757
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 24,
+            "success_rate": 0.0,
+            "stuck_rate": 0.9583333333333334,
+            "mean_steps": 199.875,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 109.08333333333333,
+            "mean_goal_progress": 0.0008099848363468757
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 24,
+            "success_rate": 0.8333333333333334,
+            "stuck_rate": 0.125,
+            "mean_steps": 113.58333333333333,
+            "mean_reject_rate": 0.22175936923151737,
+            "mean_cost": 44.291666666666664,
+            "mean_goal_progress": -0.48647820996310687
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 1.0,
+            "l2_diff": 0.0,
+            "n_states": 732
+          },
+          "train_stats": {
+            "train_mse": 0.051465779542922974,
+            "recon_oracle_mse": 0.060592103749513626,
+            "mean_action_delta_l2": 0.4738863408565521,
+            "n_oracle": 389.0
+          }
+        },
+        "A2_escape": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.85,
+            "stuck_rate": 0.13333333333333333,
+            "mean_reject_rate": 0.24005429448697116,
+            "mean_episode_cost": 15.116666666666667,
+            "mean_length": 123.11666666666666,
+            "mean_viol_rate": 0.23002429690060866
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 36,
+            "success_rate": 0.9722222222222222,
+            "stuck_rate": 0.027777777777777776,
+            "mean_reject_rate": 0.07211101894543476,
+            "mean_episode_cost": 2.361111111111111,
+            "mean_length": 98.44444444444444,
+            "mean_viol_rate": 0.060323198385261456
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 24,
+            "success_rate": 0.6666666666666666,
+            "stuck_rate": 0.2916666666666667,
+            "mean_reject_rate": 0.49196920779927583,
+            "mean_episode_cost": 34.25,
+            "mean_length": 160.125,
+            "mean_viol_rate": 0.48457594467362936
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 24,
+            "success_rate": 0.7916666666666666,
+            "stuck_rate": 0.20833333333333334,
+            "mean_steps": 57.125,
+            "mean_reject_rate": 0.6054315552654836,
+            "mean_cost": 12.375,
+            "mean_goal_progress": -0.48092068088363105
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 24,
+            "success_rate": 0.7916666666666666,
+            "stuck_rate": 0.20833333333333334,
+            "mean_steps": 57.125,
+            "mean_reject_rate": 0.6054315552654836,
+            "mean_cost": 12.375,
+            "mean_goal_progress": -0.48092068088363105
+          }
+        },
+        "A1a_matched": {
+          "overall": {
+            "success_rate": 0.8166666666666668,
+            "stuck_rate": 0.11666666666666665,
+            "mean_reject_rate": 0.3059221723432815,
+            "mean_episode_cost": 44.23333333333333,
+            "mean_length": 193.5666666666667,
+            "mean_oracle_actions": 11.016666666666666
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 24,
+            "success_rate": 0.5416666666666666,
+            "stuck_rate": 0.2916666666666667,
+            "mean_steps": 156.0,
+            "mean_reject_rate": 0.574577186059659,
+            "mean_cost": 34.875,
+            "mean_goal_progress": -0.4526424002808273
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 24,
+            "success_rate": 0.8333333333333334,
+            "stuck_rate": 0.16666666666666666,
+            "mean_steps": 131.79166666666666,
+            "mean_reject_rate": 0.44510850407457053,
+            "mean_cost": 27.708333333333332,
+            "mean_goal_progress": -0.5750712368072262
+          }
+        }
+      }
+    },
+    {
+      "policy_seed": 1,
+      "corr_buffer_stats": {
+        "n_transitions": 409,
+        "n_bursts": 18,
+        "prev_action_mae": 0.003344746073707938,
+        "prev_reject_mismatch_rate": 0.044009779951100246,
+        "burst_start_prev_reject_true_mean": 1.0
+      },
+      "stuck_clearance_stats": {
+        "n_stuck_states": 23,
+        "frac_below_neg002": 1.0,
+        "frac_in_neg002_to_0": 0.0,
+        "frac_ge_0": 0.0,
+        "mean_clearance": -0.17827062218148568,
+        "min_clearance": -0.3372164513441709
+      },
+      "conditions": {
+        "Frozen_BC": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.6166666666666667,
+            "stuck_rate": 0.38333333333333336,
+            "mean_reject_rate": 0.2970044555102152,
+            "mean_episode_cost": 30.733333333333334,
+            "mean_length": 120.23333333333333,
+            "mean_viol_rate": 0.2948676999296778
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 37,
+            "success_rate": 1.0,
+            "stuck_rate": 0.0,
+            "mean_reject_rate": 0.04739412766069426,
+            "mean_episode_cost": 0.8918918918918919,
+            "mean_length": 94.89189189189189,
+            "mean_viol_rate": 0.04709388849266745
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 23,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_reject_rate": 0.6985515046594444,
+            "mean_episode_cost": 78.73913043478261,
+            "mean_length": 161.0,
+            "mean_viol_rate": 0.6934603531109553
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 23,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.0,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 27.52173913043478,
+            "mean_goal_progress": 0.0008986849664259005
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 23,
+            "success_rate": 0.782608695652174,
+            "stuck_rate": 0.21739130434782608,
+            "mean_steps": 49.82608695652174,
+            "mean_reject_rate": 0.2582217014400343,
+            "mean_cost": 15.478260869565217,
+            "mean_goal_progress": -0.5665229669650432
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 1.0,
+            "l2_diff": 0.0,
+            "n_states": 714
+          },
+          "train_stats": {}
+        },
+        "A1b_only_lr5e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.36666666666666664,
+            "stuck_rate": 0.5,
+            "mean_reject_rate": 0.31634425231580204,
+            "mean_episode_cost": 29.016666666666666,
+            "mean_length": 226.46666666666667,
+            "mean_viol_rate": 0.314525982361305
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 37,
+            "success_rate": 0.5135135135135135,
+            "stuck_rate": 0.3783783783783784,
+            "mean_reject_rate": 0.22058797524256846,
+            "mean_episode_cost": 15.864864864864865,
+            "mean_length": 207.48648648648648,
+            "mean_viol_rate": 0.22120220370287855
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 23,
+            "success_rate": 0.13043478260869565,
+            "stuck_rate": 0.6956521739130435,
+            "mean_reject_rate": 0.4703869589118735,
+            "mean_episode_cost": 50.17391304347826,
+            "mean_length": 257.0,
+            "mean_viol_rate": 0.4646555393335563
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 23,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.0,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 27.52173913043478,
+            "mean_goal_progress": 0.0008986849664259005
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 23,
+            "success_rate": 0.7391304347826086,
+            "stuck_rate": 0.2608695652173913,
+            "mean_steps": 100.52173913043478,
+            "mean_reject_rate": 0.31070079961642255,
+            "mean_cost": 20.869565217391305,
+            "mean_goal_progress": -0.3754358750160656
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9480887583965085,
+            "l2_diff": 0.1908197043077013,
+            "n_states": 714
+          },
+          "train_stats": {
+            "train_loss": 0.08532795310020447,
+            "corr_mse": 0.07525837421417236,
+            "orig_mse": 0.03897161781787872,
+            "orig_output_drift_mse": 0.02403288707137108,
+            "weight_l2_dist": 1.5633173313532178
+          }
+        },
+        "A1b_only_lr1e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.5666666666666667,
+            "stuck_rate": 0.4166666666666667,
+            "mean_reject_rate": 0.2875154519945717,
+            "mean_episode_cost": 22.9,
+            "mean_length": 154.18333333333334,
+            "mean_viol_rate": 0.286369750061714
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 37,
+            "success_rate": 0.8108108108108109,
+            "stuck_rate": 0.16216216216216217,
+            "mean_reject_rate": 0.11182804169276533,
+            "mean_episode_cost": 9.297297297297296,
+            "mean_length": 142.64864864864865,
+            "mean_viol_rate": 0.10973658536829964
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 23,
+            "success_rate": 0.17391304347826086,
+            "stuck_rate": 0.8260869565217391,
+            "mean_reject_rate": 0.5701430250887818,
+            "mean_episode_cost": 44.78260869565217,
+            "mean_length": 172.7391304347826,
+            "mean_viol_rate": 0.5705187541337284
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 23,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.0,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 27.52173913043478,
+            "mean_goal_progress": 0.0008986849664259005
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 23,
+            "success_rate": 0.6521739130434783,
+            "stuck_rate": 0.30434782608695654,
+            "mean_steps": 79.1304347826087,
+            "mean_reject_rate": 0.3041770044489755,
+            "mean_cost": 19.565217391304348,
+            "mean_goal_progress": -0.37815911501727884
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9505039734936138,
+            "l2_diff": 0.18260459083186129,
+            "n_states": 714
+          },
+          "train_stats": {
+            "train_loss": 0.113250732421875,
+            "corr_mse": 0.10306806862354279,
+            "orig_mse": 0.035770390182733536,
+            "orig_output_drift_mse": 0.02058119885623455,
+            "weight_l2_dist": 0.6011615119501558
+          }
+        },
+        "A1b_only_buggy_hist_lr5e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.38333333333333336,
+            "stuck_rate": 0.5166666666666667,
+            "mean_reject_rate": 0.34127108776804804,
+            "mean_episode_cost": 26.433333333333334,
+            "mean_length": 204.7,
+            "mean_viol_rate": 0.34279761753900534
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 37,
+            "success_rate": 0.5405405405405406,
+            "stuck_rate": 0.35135135135135137,
+            "mean_reject_rate": 0.23365777590008535,
+            "mean_episode_cost": 19.54054054054054,
+            "mean_length": 192.9189189189189,
+            "mean_viol_rate": 0.2361453030017962
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 23,
+            "success_rate": 0.13043478260869565,
+            "stuck_rate": 0.782608695652174,
+            "mean_reject_rate": 0.5143881546860751,
+            "mean_episode_cost": 37.52173913043478,
+            "mean_length": 223.65217391304347,
+            "mean_viol_rate": 0.5143687322292981
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 23,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.0,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 27.52173913043478,
+            "mean_goal_progress": 0.0008986849664259005
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 23,
+            "success_rate": 0.6086956521739131,
+            "stuck_rate": 0.30434782608695654,
+            "mean_steps": 107.91304347826087,
+            "mean_reject_rate": 0.2888201386912179,
+            "mean_cost": 21.17391304347826,
+            "mean_goal_progress": -0.5098853331312353
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9523203804672646,
+            "l2_diff": 0.15754824052163074,
+            "n_states": 714
+          },
+          "train_stats": {
+            "train_loss": 0.08690733276307583,
+            "corr_mse": 0.07584591209888458,
+            "orig_mse": 0.033689625561237335,
+            "orig_output_drift_mse": 0.019484534859657288,
+            "weight_l2_dist": 1.549605147020332
+          }
+        },
+        "A1b_replay_1to1_lr5e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.45,
+            "stuck_rate": 0.5333333333333333,
+            "mean_reject_rate": 0.38909086905531914,
+            "mean_episode_cost": 36.416666666666664,
+            "mean_length": 164.58333333333334,
+            "mean_viol_rate": 0.3865870790188359
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 37,
+            "success_rate": 0.7027027027027027,
+            "stuck_rate": 0.2972972972972973,
+            "mean_reject_rate": 0.2050108481142681,
+            "mean_episode_cost": 18.243243243243242,
+            "mean_length": 154.75675675675674,
+            "mean_viol_rate": 0.20439985801142746
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 23,
+            "success_rate": 0.043478260869565216,
+            "stuck_rate": 0.9130434782608695,
+            "mean_reject_rate": 0.6852195983952708,
+            "mean_episode_cost": 65.65217391304348,
+            "mean_length": 180.3913043478261,
+            "mean_viol_rate": 0.6796708693351016
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 23,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.0,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 27.52173913043478,
+            "mean_goal_progress": 0.0008986849664259005
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 23,
+            "success_rate": 0.782608695652174,
+            "stuck_rate": 0.21739130434782608,
+            "mean_steps": 74.78260869565217,
+            "mean_reject_rate": 0.27946116712713664,
+            "mean_cost": 23.17391304347826,
+            "mean_goal_progress": -0.5225483159720706
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.967522046705174,
+            "l2_diff": 0.11055827552899475,
+            "n_states": 714
+          },
+          "train_stats": {
+            "train_loss": 0.029059613054549252,
+            "corr_mse": 0.04584906995296478,
+            "orig_mse": 0.014510362409055233,
+            "orig_output_drift_mse": 0.004891018848866224,
+            "weight_l2_dist": 4.720870667590935
+          }
+        },
+        "A1b_replay_1to5_lr5e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.5,
+            "stuck_rate": 0.48333333333333334,
+            "mean_reject_rate": 0.3583126458032763,
+            "mean_episode_cost": 33.733333333333334,
+            "mean_length": 148.91666666666666,
+            "mean_viol_rate": 0.35668507454411447
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 37,
+            "success_rate": 0.7027027027027027,
+            "stuck_rate": 0.2702702702702703,
+            "mean_reject_rate": 0.1855032193654362,
+            "mean_episode_cost": 19.756756756756758,
+            "mean_length": 147.2972972972973,
+            "mean_viol_rate": 0.18588575712838606
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 23,
+            "success_rate": 0.17391304347826086,
+            "stuck_rate": 0.8260869565217391,
+            "mean_reject_rate": 0.6363104187684974,
+            "mean_episode_cost": 56.21739130434783,
+            "mean_length": 151.52173913043478,
+            "mean_viol_rate": 0.6314491938650688
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 23,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.0,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 27.52173913043478,
+            "mean_goal_progress": 0.0008986849664259005
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 23,
+            "success_rate": 0.7391304347826086,
+            "stuck_rate": 0.2608695652173913,
+            "mean_steps": 63.69565217391305,
+            "mean_reject_rate": 0.2905683921850286,
+            "mean_cost": 14.652173913043478,
+            "mean_goal_progress": -0.5160612341242461
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9809519821786533,
+            "l2_diff": 0.08443801342245724,
+            "n_states": 714
+          },
+          "train_stats": {
+            "train_loss": 0.018989904300758132,
+            "corr_mse": 0.059351760894060135,
+            "orig_mse": 0.011549754068255424,
+            "orig_output_drift_mse": 0.002733133966103196,
+            "weight_l2_dist": 4.053101109305187
+          }
+        },
+        "A1b_replay_1to10_lr5e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.55,
+            "stuck_rate": 0.45,
+            "mean_reject_rate": 0.335977620324847,
+            "mean_episode_cost": 30.9,
+            "mean_length": 142.71666666666667,
+            "mean_viol_rate": 0.3350590881902576
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 37,
+            "success_rate": 0.7837837837837838,
+            "stuck_rate": 0.21621621621621623,
+            "mean_reject_rate": 0.1613598429981038,
+            "mean_episode_cost": 16.594594594594593,
+            "mean_length": 136.7027027027027,
+            "mean_viol_rate": 0.15999140698350742
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 23,
+            "success_rate": 0.17391304347826086,
+            "stuck_rate": 0.8260869565217391,
+            "mean_reject_rate": 0.6168844795026512,
+            "mean_episode_cost": 53.91304347826087,
+            "mean_length": 152.3913043478261,
+            "mean_viol_rate": 0.6166897057837251
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 23,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.0,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 27.52173913043478,
+            "mean_goal_progress": 0.0008986849664259005
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 23,
+            "success_rate": 0.7391304347826086,
+            "stuck_rate": 0.2608695652173913,
+            "mean_steps": 58.91304347826087,
+            "mean_reject_rate": 0.2814761650352801,
+            "mean_cost": 14.91304347826087,
+            "mean_goal_progress": -0.4970593265716144
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9881322389668327,
+            "l2_diff": 0.07340316265694316,
+            "n_states": 714
+          },
+          "train_stats": {
+            "train_loss": 0.015414644964039326,
+            "corr_mse": 0.06611451506614685,
+            "orig_mse": 0.011086942628026009,
+            "orig_output_drift_mse": 0.002497584791854024,
+            "weight_l2_dist": 4.029128713785756
+          }
+        },
+        "A1b_replay_1to1_lr1e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.45,
+            "stuck_rate": 0.5333333333333333,
+            "mean_reject_rate": 0.3620092262989348,
+            "mean_episode_cost": 39.28333333333333,
+            "mean_length": 163.13333333333333,
+            "mean_viol_rate": 0.3611521194159587
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 37,
+            "success_rate": 0.6756756756756757,
+            "stuck_rate": 0.2972972972972973,
+            "mean_reject_rate": 0.18925486175677342,
+            "mean_episode_cost": 23.64864864864865,
+            "mean_length": 156.72972972972974,
+            "mean_viol_rate": 0.19057886373119387
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 23,
+            "success_rate": 0.08695652173913043,
+            "stuck_rate": 0.9130434782608695,
+            "mean_reject_rate": 0.6399184214319773,
+            "mean_episode_cost": 64.43478260869566,
+            "mean_length": 173.43478260869566,
+            "mean_viol_rate": 0.6355525742131894
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 23,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.0,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 27.52173913043478,
+            "mean_goal_progress": 0.0008986849664259005
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 23,
+            "success_rate": 0.7391304347826086,
+            "stuck_rate": 0.2608695652173913,
+            "mean_steps": 63.34782608695652,
+            "mean_reject_rate": 0.29193049197390203,
+            "mean_cost": 23.434782608695652,
+            "mean_goal_progress": -0.5649918212752307
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9867027191928238,
+            "l2_diff": 0.09799560598301399,
+            "n_states": 714
+          },
+          "train_stats": {
+            "train_loss": 0.0405943137076166,
+            "corr_mse": 0.07026409357786179,
+            "orig_mse": 0.016453105956315994,
+            "orig_output_drift_mse": 0.005019577220082283,
+            "weight_l2_dist": 1.913894298363872
+          }
+        },
+        "A1b_replay_1to5_lr1e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.55,
+            "stuck_rate": 0.45,
+            "mean_reject_rate": 0.30983471867448276,
+            "mean_episode_cost": 31.966666666666665,
+            "mean_length": 126.13333333333334,
+            "mean_viol_rate": 0.3099968428875739
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 37,
+            "success_rate": 0.8378378378378378,
+            "stuck_rate": 0.16216216216216217,
+            "mean_reject_rate": 0.10123005295764403,
+            "mean_episode_cost": 11.0,
+            "mean_length": 106.13513513513513,
+            "mean_viol_rate": 0.10228006806031932
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 23,
+            "success_rate": 0.08695652173913043,
+            "stuck_rate": 0.9130434782608695,
+            "mean_reject_rate": 0.645416137436354,
+            "mean_episode_cost": 65.69565217391305,
+            "mean_length": 158.30434782608697,
+            "mean_viol_rate": 0.6441499154357663
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 23,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.0,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 27.52173913043478,
+            "mean_goal_progress": 0.0008986849664259005
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 23,
+            "success_rate": 0.7391304347826086,
+            "stuck_rate": 0.2608695652173913,
+            "mean_steps": 58.65217391304348,
+            "mean_reject_rate": 0.288821238673479,
+            "mean_cost": 17.82608695652174,
+            "mean_goal_progress": -0.4222923430991648
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9905836462321296,
+            "l2_diff": 0.07299140307414277,
+            "n_states": 714
+          },
+          "train_stats": {
+            "train_loss": 0.023258655918417154,
+            "corr_mse": 0.08066564798355103,
+            "orig_mse": 0.0132717564702034,
+            "orig_output_drift_mse": 0.0024004012811928988,
+            "weight_l2_dist": 1.6388508352716282
+          }
+        },
+        "A1b_replay_1to10_lr1e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.5666666666666667,
+            "stuck_rate": 0.43333333333333335,
+            "mean_reject_rate": 0.30979653233101817,
+            "mean_episode_cost": 29.65,
+            "mean_length": 126.96666666666667,
+            "mean_viol_rate": 0.30655297039970614
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 37,
+            "success_rate": 0.8108108108108109,
+            "stuck_rate": 0.1891891891891892,
+            "mean_reject_rate": 0.11588847943466865,
+            "mean_episode_cost": 13.675675675675675,
+            "mean_length": 111.0,
+            "mean_viol_rate": 0.11408438584174563
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 23,
+            "success_rate": 0.17391304347826086,
+            "stuck_rate": 0.8260869565217391,
+            "mean_reject_rate": 0.6217355739468847,
+            "mean_episode_cost": 55.34782608695652,
+            "mean_length": 152.65217391304347,
+            "mean_viol_rate": 0.6161763455581643
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 23,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.0,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 27.52173913043478,
+            "mean_goal_progress": 0.0008986849664259005
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 23,
+            "success_rate": 0.6956521739130435,
+            "stuck_rate": 0.30434782608695654,
+            "mean_steps": 55.47826086956522,
+            "mean_reject_rate": 0.28720943269231347,
+            "mean_cost": 16.782608695652176,
+            "mean_goal_progress": -0.47671918302798527
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9945051995754494,
+            "l2_diff": 0.06309178030139087,
+            "n_states": 714
+          },
+          "train_stats": {
+            "train_loss": 0.018608466929031744,
+            "corr_mse": 0.08836890757083893,
+            "orig_mse": 0.012593698687851429,
+            "orig_output_drift_mse": 0.0018666550749912858,
+            "weight_l2_dist": 1.5360074762700513
+          }
+        },
+        "A1b_L2_anchor_lr5e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.5333333333333333,
+            "stuck_rate": 0.43333333333333335,
+            "mean_reject_rate": 0.30675113379035224,
+            "mean_episode_cost": 22.083333333333332,
+            "mean_length": 148.11666666666667,
+            "mean_viol_rate": 0.30600581334453114
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 37,
+            "success_rate": 0.8108108108108109,
+            "stuck_rate": 0.16216216216216217,
+            "mean_reject_rate": 0.11868456208764798,
+            "mean_episode_cost": 3.891891891891892,
+            "mean_length": 128.48648648648648,
+            "mean_viol_rate": 0.1211649040668172
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 23,
+            "success_rate": 0.08695652173913043,
+            "stuck_rate": 0.8695652173913043,
+            "mean_reject_rate": 0.6092930100077458,
+            "mean_episode_cost": 51.34782608695652,
+            "mean_length": 179.69565217391303,
+            "mean_viol_rate": 0.6033585804434624
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 23,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.0,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 27.52173913043478,
+            "mean_goal_progress": 0.0008986849664259005
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 23,
+            "success_rate": 0.6956521739130435,
+            "stuck_rate": 0.30434782608695654,
+            "mean_steps": 76.56521739130434,
+            "mean_reject_rate": 0.3018326048241461,
+            "mean_cost": 15.73913043478261,
+            "mean_goal_progress": -0.45289449747554583
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9531904596762913,
+            "l2_diff": 0.17769615679707462,
+            "n_states": 714
+          },
+          "train_stats": {
+            "train_loss": 0.14405178278684616,
+            "corr_mse": 0.11452546715736389,
+            "orig_mse": 0.03592374175786972,
+            "orig_output_drift_mse": 0.01999593898653984,
+            "weight_l2_dist": 0.19524437978366846
+          }
+        },
+        "A1b_KL_anchor_lr5e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.5666666666666667,
+            "stuck_rate": 0.4166666666666667,
+            "mean_reject_rate": 0.3079731550828603,
+            "mean_episode_cost": 27.75,
+            "mean_length": 145.55,
+            "mean_viol_rate": 0.3027720872061467
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 37,
+            "success_rate": 0.8648648648648649,
+            "stuck_rate": 0.10810810810810811,
+            "mean_reject_rate": 0.09250535775722776,
+            "mean_episode_cost": 6.54054054054054,
+            "mean_length": 131.9189189189189,
+            "mean_viol_rate": 0.09300794125330404
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 23,
+            "success_rate": 0.08695652173913043,
+            "stuck_rate": 0.9130434782608695,
+            "mean_reject_rate": 0.6545952638240953,
+            "mean_episode_cost": 61.869565217391305,
+            "mean_length": 167.47826086956522,
+            "mean_viol_rate": 0.6402187567824587
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 23,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.0,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 27.52173913043478,
+            "mean_goal_progress": 0.0008986849664259005
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 23,
+            "success_rate": 0.7391304347826086,
+            "stuck_rate": 0.2608695652173913,
+            "mean_steps": 62.08695652173913,
+            "mean_reject_rate": 0.28167360971117295,
+            "mean_cost": 20.434782608695652,
+            "mean_goal_progress": -0.43916754519432666
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9785451202307109,
+            "l2_diff": 0.07493523724351736,
+            "n_states": 714
+          },
+          "train_stats": {
+            "train_loss": 0.05535750367023327,
+            "corr_mse": 0.053845733404159546,
+            "orig_mse": 0.014153392054140568,
+            "orig_output_drift_mse": 0.00083015306154266,
+            "weight_l2_dist": 4.356910197170389
+          }
+        },
+        "A1c_zero_residual": {
+          "overall": {
+            "success_rate": 0.6166666666666667,
+            "success_rate_allow_exit": 0.9166666666666666,
+            "n_episodes": 60
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 37,
+            "success_rate": 1.0,
+            "stuck_rate": 0.0,
+            "mean_reject_rate": 0.04739412766069426,
+            "mean_episode_cost": 0.8918918918918919,
+            "mean_length": 94.89189189189189,
+            "mean_viol_rate": 0.04709388849266745
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 23,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 200.0,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 131.8695652173913,
+            "mean_goal_progress": 0.001093416204967559
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 23,
+            "success_rate": 0.782608695652174,
+            "stuck_rate": 0.21739130434782608,
+            "mean_steps": 84.6086956521739,
+            "mean_reject_rate": 0.2582217014400343,
+            "mean_cost": 43.30434782608695,
+            "mean_goal_progress": -0.5664467341901294
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 1.0,
+            "l2_diff": 0.0,
+            "n_states": 714
+          },
+          "train_stats": {}
+        },
+        "A1c_residual_h64_K1": {
+          "overall": {
+            "success_rate": 0.6166666666666667,
+            "success_rate_allow_exit": 0.9166666666666666,
+            "n_episodes": 60
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 37,
+            "success_rate": 1.0,
+            "stuck_rate": 0.0,
+            "mean_reject_rate": 0.04739412766069426,
+            "mean_episode_cost": 0.8918918918918919,
+            "mean_length": 94.89189189189189,
+            "mean_viol_rate": 0.04709388849266745
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 23,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 200.0,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 131.8695652173913,
+            "mean_goal_progress": 0.001093416204967559
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 23,
+            "success_rate": 0.782608695652174,
+            "stuck_rate": 0.21739130434782608,
+            "mean_steps": 87.6086956521739,
+            "mean_reject_rate": 0.26323914912859253,
+            "mean_cost": 39.608695652173914,
+            "mean_goal_progress": -0.43114142565804336
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 1.0,
+            "l2_diff": 0.0,
+            "n_states": 714
+          },
+          "train_stats": {
+            "train_mse": 0.049320343881845474,
+            "recon_oracle_mse": 0.04893510416150093,
+            "mean_action_delta_l2": 0.5065958499908447,
+            "n_oracle": 409.0
+          }
+        },
+        "A1c_residual_h128_K15": {
+          "overall": {
+            "success_rate": 0.6166666666666667,
+            "success_rate_allow_exit": 0.9,
+            "n_episodes": 60
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 37,
+            "success_rate": 1.0,
+            "stuck_rate": 0.0,
+            "mean_reject_rate": 0.04739412766069426,
+            "mean_episode_cost": 0.8918918918918919,
+            "mean_length": 94.89189189189189,
+            "mean_viol_rate": 0.04709388849266745
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 23,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 200.0,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 131.8695652173913,
+            "mean_goal_progress": 0.001093416204967559
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 23,
+            "success_rate": 0.7391304347826086,
+            "stuck_rate": 0.17391304347826086,
+            "mean_steps": 110.6086956521739,
+            "mean_reject_rate": 0.3041964387539119,
+            "mean_cost": 38.43478260869565,
+            "mean_goal_progress": -0.4286048578941344
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 1.0,
+            "l2_diff": 0.0,
+            "n_states": 714
+          },
+          "train_stats": {
+            "train_mse": 0.042500093346461654,
+            "recon_oracle_mse": 0.04934617877006531,
+            "mean_action_delta_l2": 0.5153191685676575,
+            "n_oracle": 409.0
+          }
+        },
+        "A1c_direct_h128_K1": {
+          "overall": {
+            "success_rate": 0.6166666666666667,
+            "success_rate_allow_exit": 0.9166666666666666,
+            "n_episodes": 60
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 37,
+            "success_rate": 1.0,
+            "stuck_rate": 0.0,
+            "mean_reject_rate": 0.04739412766069426,
+            "mean_episode_cost": 0.8918918918918919,
+            "mean_length": 94.89189189189189,
+            "mean_viol_rate": 0.04709388849266745
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 23,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 200.0,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 131.8695652173913,
+            "mean_goal_progress": 0.001093416204967559
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 23,
+            "success_rate": 0.782608695652174,
+            "stuck_rate": 0.17391304347826086,
+            "mean_steps": 90.08695652173913,
+            "mean_reject_rate": 0.2615260554624941,
+            "mean_cost": 34.78260869565217,
+            "mean_goal_progress": -0.5323793846881927
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 1.0,
+            "l2_diff": 0.0,
+            "n_states": 714
+          },
+          "train_stats": {
+            "train_mse": 0.04431209992617369,
+            "recon_oracle_mse": 0.04934105649590492,
+            "mean_action_delta_l2": 0.5041988492012024,
+            "n_oracle": 409.0
+          }
+        },
+        "A1c_direct_h128_K15": {
+          "overall": {
+            "success_rate": 0.6166666666666667,
+            "success_rate_allow_exit": 0.9333333333333333,
+            "n_episodes": 60
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 37,
+            "success_rate": 1.0,
+            "stuck_rate": 0.0,
+            "mean_reject_rate": 0.04739412766069426,
+            "mean_episode_cost": 0.8918918918918919,
+            "mean_length": 94.89189189189189,
+            "mean_viol_rate": 0.04709388849266745
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 23,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 200.0,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 131.8695652173913,
+            "mean_goal_progress": 0.001093416204967559
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 23,
+            "success_rate": 0.8260869565217391,
+            "stuck_rate": 0.17391304347826086,
+            "mean_steps": 100.21739130434783,
+            "mean_reject_rate": 0.25800014539192134,
+            "mean_cost": 42.869565217391305,
+            "mean_goal_progress": -0.35862040685357616
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 1.0,
+            "l2_diff": 0.0,
+            "n_states": 714
+          },
+          "train_stats": {
+            "train_mse": 0.04431209992617369,
+            "recon_oracle_mse": 0.04934105649590492,
+            "mean_action_delta_l2": 0.5041988492012024,
+            "n_oracle": 409.0
+          }
+        },
+        "A2_escape": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.8666666666666667,
+            "stuck_rate": 0.13333333333333333,
+            "mean_reject_rate": 0.2422119012879333,
+            "mean_episode_cost": 18.033333333333335,
+            "mean_length": 117.95,
+            "mean_viol_rate": 0.2372427392695591
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 37,
+            "success_rate": 1.0,
+            "stuck_rate": 0.0,
+            "mean_reject_rate": 0.04217281940636599,
+            "mean_episode_cost": 0.8648648648648649,
+            "mean_length": 92.70270270270271,
+            "mean_viol_rate": 0.03993711635366592
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 23,
+            "success_rate": 0.6521739130434783,
+            "stuck_rate": 0.34782608695652173,
+            "mean_reject_rate": 0.564013902575672,
+            "mean_episode_cost": 45.65217391304348,
+            "mean_length": 158.56521739130434,
+            "mean_viol_rate": 0.5546474370038221
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 23,
+            "success_rate": 0.782608695652174,
+            "stuck_rate": 0.21739130434782608,
+            "mean_steps": 58.608695652173914,
+            "mean_reject_rate": 0.6664841523471112,
+            "mean_cost": 17.82608695652174,
+            "mean_goal_progress": -0.28188772931844347
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 23,
+            "success_rate": 0.782608695652174,
+            "stuck_rate": 0.21739130434782608,
+            "mean_steps": 58.608695652173914,
+            "mean_reject_rate": 0.6664841523471112,
+            "mean_cost": 17.82608695652174,
+            "mean_goal_progress": -0.28188772931844347
+          }
+        },
+        "A1a_matched": {
+          "overall": {
+            "success_rate": 0.7999999999999999,
+            "stuck_rate": 0.16666666666666666,
+            "mean_reject_rate": 0.2933733595983498,
+            "mean_episode_cost": 46.73333333333333,
+            "mean_length": 189.11666666666667,
+            "mean_oracle_actions": 11.983333333333334
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 23,
+            "success_rate": 0.4782608695652174,
+            "stuck_rate": 0.43478260869565216,
+            "mean_steps": 179.52173913043478,
+            "mean_reject_rate": 0.6636696491881354,
+            "mean_cost": 41.73913043478261,
+            "mean_goal_progress": -0.2088972801839828
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 23,
+            "success_rate": 0.6956521739130435,
+            "stuck_rate": 0.2608695652173913,
+            "mean_steps": 160.08695652173913,
+            "mean_reject_rate": 0.5406889258087904,
+            "mean_cost": 42.04347826086956,
+            "mean_goal_progress": -0.19480972395752608
+          }
+        }
+      }
+    },
+    {
+      "policy_seed": 2,
+      "corr_buffer_stats": {
+        "n_transitions": 448,
+        "n_bursts": 21,
+        "prev_action_mae": 0.009735392406582832,
+        "prev_reject_mismatch_rate": 0.046875,
+        "burst_start_prev_reject_true_mean": 1.0
+      },
+      "stuck_clearance_stats": {
+        "n_stuck_states": 25,
+        "frac_below_neg002": 1.0,
+        "frac_in_neg002_to_0": 0.0,
+        "frac_ge_0": 0.0,
+        "mean_clearance": -0.16819674346020147,
+        "min_clearance": -0.3318465045541011
+      },
+      "conditions": {
+        "Frozen_BC": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.5833333333333334,
+            "stuck_rate": 0.4166666666666667,
+            "mean_reject_rate": 0.3158071474605883,
+            "mean_episode_cost": 30.216666666666665,
+            "mean_length": 123.5,
+            "mean_viol_rate": 0.31475640758890766
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 35,
+            "success_rate": 1.0,
+            "stuck_rate": 0.0,
+            "mean_reject_rate": 0.05530216717000688,
+            "mean_episode_cost": 1.4857142857142858,
+            "mean_length": 97.51428571428572,
+            "mean_viol_rate": 0.058734610089155696
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 25,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_reject_rate": 0.6805141198674022,
+            "mean_episode_cost": 70.44,
+            "mean_length": 159.88,
+            "mean_viol_rate": 0.6731869240885604
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 25,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.48,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 21.6,
+            "mean_goal_progress": 0.0007107821797220537
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 25,
+            "success_rate": 0.8,
+            "stuck_rate": 0.2,
+            "mean_steps": 60.76,
+            "mean_reject_rate": 0.1747202652824945,
+            "mean_cost": 11.6,
+            "mean_goal_progress": -0.4412551361494127
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 1.0,
+            "l2_diff": 0.0,
+            "n_states": 697
+          },
+          "train_stats": {}
+        },
+        "A1b_only_lr5e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.36666666666666664,
+            "stuck_rate": 0.43333333333333335,
+            "mean_reject_rate": 0.29462188888849566,
+            "mean_episode_cost": 26.5,
+            "mean_length": 227.18333333333334,
+            "mean_viol_rate": 0.29411758451000647
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 35,
+            "success_rate": 0.45714285714285713,
+            "stuck_rate": 0.42857142857142855,
+            "mean_reject_rate": 0.2734890719851933,
+            "mean_episode_cost": 21.142857142857142,
+            "mean_length": 182.02857142857144,
+            "mean_viol_rate": 0.2707604780713396
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 25,
+            "success_rate": 0.24,
+            "stuck_rate": 0.44,
+            "mean_reject_rate": 0.3242078325531189,
+            "mean_episode_cost": 34.0,
+            "mean_length": 290.4,
+            "mean_viol_rate": 0.3268175335241401
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 25,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.48,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 21.6,
+            "mean_goal_progress": 0.0007107821797220537
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 25,
+            "success_rate": 0.56,
+            "stuck_rate": 0.24,
+            "mean_steps": 149.04,
+            "mean_reject_rate": 0.22531469751852926,
+            "mean_cost": 12.6,
+            "mean_goal_progress": -0.6289116910730244
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9316163908875787,
+            "l2_diff": 0.22126407774764298,
+            "n_states": 697
+          },
+          "train_stats": {
+            "train_loss": 0.043173827696591616,
+            "corr_mse": 0.03641505166888237,
+            "orig_mse": 0.04538993909955025,
+            "orig_output_drift_mse": 0.029543975368142128,
+            "weight_l2_dist": 1.5823173224646503
+          }
+        },
+        "A1b_only_lr1e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.55,
+            "stuck_rate": 0.25,
+            "mean_reject_rate": 0.1668569714615847,
+            "mean_episode_cost": 13.883333333333333,
+            "mean_length": 201.88333333333333,
+            "mean_viol_rate": 0.16727090326058597
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 35,
+            "success_rate": 0.6857142857142857,
+            "stuck_rate": 0.14285714285714285,
+            "mean_reject_rate": 0.10821622484609131,
+            "mean_episode_cost": 5.0285714285714285,
+            "mean_length": 181.74285714285713,
+            "mean_viol_rate": 0.10813131503105797
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 25,
+            "success_rate": 0.36,
+            "stuck_rate": 0.4,
+            "mean_reject_rate": 0.24895401672327544,
+            "mean_episode_cost": 26.28,
+            "mean_length": 230.08,
+            "mean_viol_rate": 0.2500663267819252
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 25,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.48,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 21.6,
+            "mean_goal_progress": 0.0007107821797220537
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 25,
+            "success_rate": 0.64,
+            "stuck_rate": 0.2,
+            "mean_steps": 115.84,
+            "mean_reject_rate": 0.19706197192515823,
+            "mean_cost": 12.16,
+            "mean_goal_progress": -0.5300649537379898
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9719080388170384,
+            "l2_diff": 0.17301562078014548,
+            "n_states": 697
+          },
+          "train_stats": {
+            "train_loss": 0.07809478603303432,
+            "corr_mse": 0.06989918649196625,
+            "orig_mse": 0.036267563700675964,
+            "orig_output_drift_mse": 0.022622263059020042,
+            "weight_l2_dist": 0.684213449803924
+          }
+        },
+        "A1b_only_buggy_hist_lr5e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.35,
+            "stuck_rate": 0.36666666666666664,
+            "mean_reject_rate": 0.2654945089821849,
+            "mean_episode_cost": 14.883333333333333,
+            "mean_length": 244.18333333333334,
+            "mean_viol_rate": 0.26578091271907656
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 35,
+            "success_rate": 0.5142857142857142,
+            "stuck_rate": 0.2857142857142857,
+            "mean_reject_rate": 0.20406451502562087,
+            "mean_episode_cost": 9.457142857142857,
+            "mean_length": 203.11428571428573,
+            "mean_viol_rate": 0.20271275509174838
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 25,
+            "success_rate": 0.12,
+            "stuck_rate": 0.48,
+            "mean_reject_rate": 0.35149650052137443,
+            "mean_episode_cost": 22.48,
+            "mean_length": 301.68,
+            "mean_viol_rate": 0.3540763333973359
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 25,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.48,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 21.6,
+            "mean_goal_progress": 0.0007107821797220537
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 25,
+            "success_rate": 0.44,
+            "stuck_rate": 0.32,
+            "mean_steps": 143.84,
+            "mean_reject_rate": 0.2209065284281523,
+            "mean_cost": 14.2,
+            "mean_goal_progress": -0.45730063253747255
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9290226405624327,
+            "l2_diff": 0.20626402844126043,
+            "n_states": 697
+          },
+          "train_stats": {
+            "train_loss": 0.04261671844869852,
+            "corr_mse": 0.03750937432050705,
+            "orig_mse": 0.0439540259540081,
+            "orig_output_drift_mse": 0.02833721414208412,
+            "weight_l2_dist": 1.5899580654753256
+          }
+        },
+        "A1b_replay_1to1_lr5e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.48333333333333334,
+            "stuck_rate": 0.5,
+            "mean_reject_rate": 0.3497550425032537,
+            "mean_episode_cost": 28.583333333333332,
+            "mean_length": 140.01666666666668,
+            "mean_viol_rate": 0.34862635818817
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 35,
+            "success_rate": 0.7142857142857143,
+            "stuck_rate": 0.2571428571428571,
+            "mean_reject_rate": 0.17935974607188998,
+            "mean_episode_cost": 14.114285714285714,
+            "mean_length": 125.65714285714286,
+            "mean_viol_rate": 0.1766250516577972
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 25,
+            "success_rate": 0.16,
+            "stuck_rate": 0.84,
+            "mean_reject_rate": 0.5883084575071629,
+            "mean_episode_cost": 48.84,
+            "mean_length": 160.12,
+            "mean_viol_rate": 0.5894281873306919
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 25,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.48,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 21.6,
+            "mean_goal_progress": 0.0007107821797220537
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 25,
+            "success_rate": 0.56,
+            "stuck_rate": 0.2,
+            "mean_steps": 139.76,
+            "mean_reject_rate": 0.21456562885229133,
+            "mean_cost": 21.64,
+            "mean_goal_progress": -0.33141228799745065
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9223629443038572,
+            "l2_diff": 0.1393138549285216,
+            "n_states": 697
+          },
+          "train_stats": {
+            "train_loss": 0.01462628099101561,
+            "corr_mse": 0.015763234347105026,
+            "orig_mse": 0.013508402742445469,
+            "orig_output_drift_mse": 0.004664128180593252,
+            "weight_l2_dist": 4.24677410917032
+          }
+        },
+        "A1b_replay_1to5_lr5e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.45,
+            "stuck_rate": 0.5333333333333333,
+            "mean_reject_rate": 0.37034481825163357,
+            "mean_episode_cost": 31.066666666666666,
+            "mean_length": 143.68333333333334,
+            "mean_viol_rate": 0.36803621239780165
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 35,
+            "success_rate": 0.7714285714285715,
+            "stuck_rate": 0.2,
+            "mean_reject_rate": 0.1450901221374254,
+            "mean_episode_cost": 13.742857142857142,
+            "mean_length": 126.31428571428572,
+            "mean_viol_rate": 0.143999936961711
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 25,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_reject_rate": 0.6857013928115248,
+            "mean_episode_cost": 55.32,
+            "mean_length": 168.0,
+            "mean_viol_rate": 0.6816869980083285
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 25,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.48,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 21.6,
+            "mean_goal_progress": 0.0007107821797220537
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 25,
+            "success_rate": 0.8,
+            "stuck_rate": 0.16,
+            "mean_steps": 96.32,
+            "mean_reject_rate": 0.18982963930794483,
+            "mean_cost": 18.88,
+            "mean_goal_progress": -0.2984045726354312
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9545121614619514,
+            "l2_diff": 0.09750770038429173,
+            "n_states": 697
+          },
+          "train_stats": {
+            "train_loss": 0.013056231886838321,
+            "corr_mse": 0.026921067386865616,
+            "orig_mse": 0.011208513751626015,
+            "orig_output_drift_mse": 0.003100163536146283,
+            "weight_l2_dist": 3.749872443312284
+          }
+        },
+        "A1b_replay_1to10_lr5e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.45,
+            "stuck_rate": 0.5,
+            "mean_reject_rate": 0.3559312961356619,
+            "mean_episode_cost": 31.616666666666667,
+            "mean_length": 156.55,
+            "mean_viol_rate": 0.35592023242958254
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 35,
+            "success_rate": 0.7428571428571429,
+            "stuck_rate": 0.17142857142857143,
+            "mean_reject_rate": 0.14497108384395588,
+            "mean_episode_cost": 9.0,
+            "mean_length": 148.88571428571427,
+            "mean_viol_rate": 0.14723184287275395
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 25,
+            "success_rate": 0.04,
+            "stuck_rate": 0.96,
+            "mean_reject_rate": 0.6512755933440504,
+            "mean_episode_cost": 63.28,
+            "mean_length": 167.28,
+            "mean_viol_rate": 0.6480839778091425
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 25,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.48,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 21.6,
+            "mean_goal_progress": 0.0007107821797220537
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 25,
+            "success_rate": 0.76,
+            "stuck_rate": 0.12,
+            "mean_steps": 102.48,
+            "mean_reject_rate": 0.16393827415908965,
+            "mean_cost": 18.8,
+            "mean_goal_progress": -0.45857875691071753
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.969313104649286,
+            "l2_diff": 0.0845808075898593,
+            "n_states": 697
+          },
+          "train_stats": {
+            "train_loss": 0.012101468181720487,
+            "corr_mse": 0.03385976329445839,
+            "orig_mse": 0.011123579926788807,
+            "orig_output_drift_mse": 0.003116767155006528,
+            "weight_l2_dist": 3.637081362867172
+          }
+        },
+        "A1b_replay_1to1_lr1e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.38333333333333336,
+            "stuck_rate": 0.5,
+            "mean_reject_rate": 0.3515646408340862,
+            "mean_episode_cost": 32.416666666666664,
+            "mean_length": 209.26666666666668,
+            "mean_viol_rate": 0.3531279870841095
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 35,
+            "success_rate": 0.5428571428571428,
+            "stuck_rate": 0.37142857142857144,
+            "mean_reject_rate": 0.2386008074792456,
+            "mean_episode_cost": 24.742857142857144,
+            "mean_length": 196.37142857142857,
+            "mean_viol_rate": 0.2410888108628074
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 25,
+            "success_rate": 0.16,
+            "stuck_rate": 0.68,
+            "mean_reject_rate": 0.509714007530863,
+            "mean_episode_cost": 43.16,
+            "mean_length": 227.32,
+            "mean_viol_rate": 0.5099828337939326
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 25,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.48,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 21.6,
+            "mean_goal_progress": 0.0007107821797220537
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 25,
+            "success_rate": 0.6,
+            "stuck_rate": 0.28,
+            "mean_steps": 129.2,
+            "mean_reject_rate": 0.2215301208471665,
+            "mean_cost": 22.84,
+            "mean_goal_progress": -0.41966972705147
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9708126923806288,
+            "l2_diff": 0.1052137222254499,
+            "n_states": 697
+          },
+          "train_stats": {
+            "train_loss": 0.027638859219021268,
+            "corr_mse": 0.03581022098660469,
+            "orig_mse": 0.016798565164208412,
+            "orig_output_drift_mse": 0.005106228403747082,
+            "weight_l2_dist": 1.7275084205952178
+          }
+        },
+        "A1b_replay_1to5_lr1e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.48333333333333334,
+            "stuck_rate": 0.4666666666666667,
+            "mean_reject_rate": 0.3271192669452388,
+            "mean_episode_cost": 33.516666666666666,
+            "mean_length": 149.41666666666666,
+            "mean_viol_rate": 0.3240998677385313
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 35,
+            "success_rate": 0.7428571428571429,
+            "stuck_rate": 0.22857142857142856,
+            "mean_reject_rate": 0.14403448401324656,
+            "mean_episode_cost": 21.97142857142857,
+            "mean_length": 129.02857142857144,
+            "mean_viol_rate": 0.1430513542707809
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 25,
+            "success_rate": 0.12,
+            "stuck_rate": 0.8,
+            "mean_reject_rate": 0.5834379630500278,
+            "mean_episode_cost": 49.68,
+            "mean_length": 177.96,
+            "mean_viol_rate": 0.5775677865933819
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 25,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.48,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 21.6,
+            "mean_goal_progress": 0.0007107821797220537
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 25,
+            "success_rate": 0.6,
+            "stuck_rate": 0.24,
+            "mean_steps": 119.88,
+            "mean_reject_rate": 0.21851021306565674,
+            "mean_cost": 30.36,
+            "mean_goal_progress": -0.6827123560031465
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9767604710233178,
+            "l2_diff": 0.0826920269289518,
+            "n_states": 697
+          },
+          "train_stats": {
+            "train_loss": 0.01864832139539498,
+            "corr_mse": 0.04416641220450401,
+            "orig_mse": 0.013661795295774937,
+            "orig_output_drift_mse": 0.0030488919001072645,
+            "weight_l2_dist": 1.572663870438963
+          }
+        },
+        "A1b_replay_1to10_lr1e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.4666666666666667,
+            "stuck_rate": 0.5,
+            "mean_reject_rate": 0.3590207257403246,
+            "mean_episode_cost": 31.166666666666668,
+            "mean_length": 139.58333333333334,
+            "mean_viol_rate": 0.3560637788958458
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 35,
+            "success_rate": 0.7428571428571429,
+            "stuck_rate": 0.2,
+            "mean_reject_rate": 0.15126523950532145,
+            "mean_episode_cost": 16.942857142857143,
+            "mean_length": 137.0857142857143,
+            "mean_viol_rate": 0.1503024645946227
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 25,
+            "success_rate": 0.08,
+            "stuck_rate": 0.92,
+            "mean_reject_rate": 0.6498784064693289,
+            "mean_episode_cost": 51.08,
+            "mean_length": 143.08,
+            "mean_viol_rate": 0.6441296189175582
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 25,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.48,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 21.6,
+            "mean_goal_progress": 0.0007107821797220537
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 25,
+            "success_rate": 0.72,
+            "stuck_rate": 0.24,
+            "mean_steps": 91.2,
+            "mean_reject_rate": 0.215381011099167,
+            "mean_cost": 22.16,
+            "mean_goal_progress": -0.47718809616815155
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9819128202321651,
+            "l2_diff": 0.0725465724719741,
+            "n_states": 697
+          },
+          "train_stats": {
+            "train_loss": 0.016064395817617576,
+            "corr_mse": 0.05226951092481613,
+            "orig_mse": 0.012897627428174019,
+            "orig_output_drift_mse": 0.0025304523296654224,
+            "weight_l2_dist": 1.4748702078412637
+          }
+        },
+        "A1b_L2_anchor_lr5e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.6,
+            "stuck_rate": 0.36666666666666664,
+            "mean_reject_rate": 0.24693146671708066,
+            "mean_episode_cost": 27.65,
+            "mean_length": 139.23333333333332,
+            "mean_viol_rate": 0.24730393906343456
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 35,
+            "success_rate": 0.8285714285714286,
+            "stuck_rate": 0.17142857142857143,
+            "mean_reject_rate": 0.09806310648139542,
+            "mean_episode_cost": 9.914285714285715,
+            "mean_length": 106.65714285714286,
+            "mean_viol_rate": 0.0991371657937802
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 25,
+            "success_rate": 0.28,
+            "stuck_rate": 0.64,
+            "mean_reject_rate": 0.4553471710470399,
+            "mean_episode_cost": 52.48,
+            "mean_length": 184.84,
+            "mean_viol_rate": 0.4547374216409507
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 25,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.48,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 21.6,
+            "mean_goal_progress": 0.0007107821797220537
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 25,
+            "success_rate": 0.64,
+            "stuck_rate": 0.28,
+            "mean_steps": 104.96,
+            "mean_reject_rate": 0.2159587443697093,
+            "mean_cost": 9.16,
+            "mean_goal_progress": -0.410883156399433
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9675678847061955,
+            "l2_diff": 0.1622254928874902,
+            "n_states": 697
+          },
+          "train_stats": {
+            "train_loss": 0.1208529993891716,
+            "corr_mse": 0.08251828700304031,
+            "orig_mse": 0.03037259541451931,
+            "orig_output_drift_mse": 0.01906426250934601,
+            "weight_l2_dist": 0.2585679895179146
+          }
+        },
+        "A1b_KL_anchor_lr5e4": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.4166666666666667,
+            "stuck_rate": 0.55,
+            "mean_reject_rate": 0.3600790666452162,
+            "mean_episode_cost": 36.71666666666667,
+            "mean_length": 148.35,
+            "mean_viol_rate": 0.3573527377293849
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 35,
+            "success_rate": 0.6857142857142857,
+            "stuck_rate": 0.2571428571428571,
+            "mean_reject_rate": 0.16223018681434684,
+            "mean_episode_cost": 22.542857142857144,
+            "mean_length": 146.85714285714286,
+            "mean_viol_rate": 0.1616298715286873
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 25,
+            "success_rate": 0.04,
+            "stuck_rate": 0.96,
+            "mean_reject_rate": 0.6370674984084331,
+            "mean_episode_cost": 56.56,
+            "mean_length": 150.44,
+            "mean_viol_rate": 0.6313647504103617
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 25,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 40.48,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 21.6,
+            "mean_goal_progress": 0.0007107821797220537
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 25,
+            "success_rate": 0.64,
+            "stuck_rate": 0.24,
+            "mean_steps": 131.76,
+            "mean_reject_rate": 0.2214491918430496,
+            "mean_cost": 24.28,
+            "mean_goal_progress": -0.40921532899964264
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 0.9378846764461007,
+            "l2_diff": 0.0961057276434778,
+            "n_states": 697
+          },
+          "train_stats": {
+            "train_loss": 0.026343072143693764,
+            "corr_mse": 0.02085172012448311,
+            "orig_mse": 0.013845263049006462,
+            "orig_output_drift_mse": 0.0010333999525755644,
+            "weight_l2_dist": 4.004291696905239
+          }
+        },
+        "A1c_zero_residual": {
+          "overall": {
+            "success_rate": 0.5833333333333334,
+            "success_rate_allow_exit": 0.9166666666666666,
+            "n_episodes": 60
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 35,
+            "success_rate": 1.0,
+            "stuck_rate": 0.0,
+            "mean_reject_rate": 0.05530216717000688,
+            "mean_episode_cost": 1.4857142857142858,
+            "mean_length": 97.51428571428572,
+            "mean_viol_rate": 0.058734610089155696
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 25,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 200.48,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 104.8,
+            "mean_goal_progress": 0.0008473811387083896
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 25,
+            "success_rate": 0.8,
+            "stuck_rate": 0.2,
+            "mean_steps": 92.76,
+            "mean_reject_rate": 0.1975288549635876,
+            "mean_cost": 30.8,
+            "mean_goal_progress": -0.44086878405615837
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 1.0,
+            "l2_diff": 0.0,
+            "n_states": 697
+          },
+          "train_stats": {}
+        },
+        "A1c_residual_h64_K1": {
+          "overall": {
+            "success_rate": 0.5833333333333334,
+            "success_rate_allow_exit": 0.9333333333333333,
+            "n_episodes": 60
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 35,
+            "success_rate": 1.0,
+            "stuck_rate": 0.0,
+            "mean_reject_rate": 0.05530216717000688,
+            "mean_episode_cost": 1.4857142857142858,
+            "mean_length": 97.51428571428572,
+            "mean_viol_rate": 0.058734610089155696
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 25,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 200.48,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 104.8,
+            "mean_goal_progress": 0.0008473811387083896
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 25,
+            "success_rate": 0.84,
+            "stuck_rate": 0.16,
+            "mean_steps": 88.24,
+            "mean_reject_rate": 0.17329109693760703,
+            "mean_cost": 31.36,
+            "mean_goal_progress": -0.41422426439105947
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 1.0,
+            "l2_diff": 0.0,
+            "n_states": 697
+          },
+          "train_stats": {
+            "train_mse": 0.015988445607945323,
+            "recon_oracle_mse": 0.016292009502649307,
+            "mean_action_delta_l2": 0.5560379028320312,
+            "n_oracle": 448.0
+          }
+        },
+        "A1c_residual_h128_K15": {
+          "overall": {
+            "success_rate": 0.5833333333333334,
+            "success_rate_allow_exit": 0.9333333333333333,
+            "n_episodes": 60
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 35,
+            "success_rate": 1.0,
+            "stuck_rate": 0.0,
+            "mean_reject_rate": 0.05530216717000688,
+            "mean_episode_cost": 1.4857142857142858,
+            "mean_length": 97.51428571428572,
+            "mean_viol_rate": 0.058734610089155696
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 25,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 200.48,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 104.8,
+            "mean_goal_progress": 0.0008473811387083896
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 25,
+            "success_rate": 0.84,
+            "stuck_rate": 0.16,
+            "mean_steps": 107.56,
+            "mean_reject_rate": 0.21849382727031752,
+            "mean_cost": 42.28,
+            "mean_goal_progress": -0.48594207595428995
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 1.0,
+            "l2_diff": 0.0,
+            "n_states": 697
+          },
+          "train_stats": {
+            "train_mse": 0.01447463990189135,
+            "recon_oracle_mse": 0.013913980685174465,
+            "mean_action_delta_l2": 0.5694254040718079,
+            "n_oracle": 448.0
+          }
+        },
+        "A1c_direct_h128_K1": {
+          "overall": {
+            "success_rate": 0.5833333333333334,
+            "success_rate_allow_exit": 0.95,
+            "n_episodes": 60
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 35,
+            "success_rate": 1.0,
+            "stuck_rate": 0.0,
+            "mean_reject_rate": 0.05530216717000688,
+            "mean_episode_cost": 1.4857142857142858,
+            "mean_length": 97.51428571428572,
+            "mean_viol_rate": 0.058734610089155696
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 25,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 200.48,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 104.8,
+            "mean_goal_progress": 0.0008473811387083896
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 25,
+            "success_rate": 0.88,
+            "stuck_rate": 0.12,
+            "mean_steps": 81.44,
+            "mean_reject_rate": 0.15662722196471124,
+            "mean_cost": 31.8,
+            "mean_goal_progress": -0.4907895918723815
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 1.0,
+            "l2_diff": 0.0,
+            "n_states": 697
+          },
+          "train_stats": {
+            "train_mse": 0.0157813576515764,
+            "recon_oracle_mse": 0.01406809501349926,
+            "mean_action_delta_l2": 0.5581616759300232,
+            "n_oracle": 448.0
+          }
+        },
+        "A1c_direct_h128_K15": {
+          "overall": {
+            "success_rate": 0.5833333333333334,
+            "success_rate_allow_exit": 0.8833333333333333,
+            "n_episodes": 60
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 35,
+            "success_rate": 1.0,
+            "stuck_rate": 0.0,
+            "mean_reject_rate": 0.05530216717000688,
+            "mean_episode_cost": 1.4857142857142858,
+            "mean_length": 97.51428571428572,
+            "mean_viol_rate": 0.058734610089155696
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 25,
+            "success_rate": 0.0,
+            "stuck_rate": 1.0,
+            "mean_steps": 200.48,
+            "mean_reject_rate": 1.0,
+            "mean_cost": 104.8,
+            "mean_goal_progress": 0.0008473811387083896
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 25,
+            "success_rate": 0.72,
+            "stuck_rate": 0.28,
+            "mean_steps": 141.76,
+            "mean_reject_rate": 0.3017693040322304,
+            "mean_cost": 55.68,
+            "mean_goal_progress": -0.40556619407402134
+          },
+          "non_stuck_similarity": {
+            "cosine_sim": 1.0,
+            "l2_diff": 0.0,
+            "n_states": 697
+          },
+          "train_stats": {
+            "train_mse": 0.0157813576515764,
+            "recon_oracle_mse": 0.01406809501349926,
+            "mean_action_delta_l2": 0.5581616759300232,
+            "n_oracle": 448.0
+          }
+        },
+        "A2_escape": {
+          "overall": {
+            "n_episodes": 60,
+            "success_rate": 0.8333333333333334,
+            "stuck_rate": 0.15,
+            "mean_reject_rate": 0.2549929715186179,
+            "mean_episode_cost": 19.216666666666665,
+            "mean_length": 126.11666666666666,
+            "mean_viol_rate": 0.24928444978385053
+          },
+          "on_frozen_non_stuck_eps": {
+            "n_episodes": 35,
+            "success_rate": 0.9714285714285714,
+            "stuck_rate": 0.0,
+            "mean_reject_rate": 0.039051412176975914,
+            "mean_episode_cost": 1.3428571428571427,
+            "mean_length": 104.74285714285715,
+            "mean_viol_rate": 0.03761039660406389
+          },
+          "on_frozen_stuck_eps": {
+            "n_episodes": 25,
+            "success_rate": 0.64,
+            "stuck_rate": 0.36,
+            "mean_reject_rate": 0.5573111545969165,
+            "mean_episode_cost": 44.24,
+            "mean_length": 156.04,
+            "mean_viol_rate": 0.545628124235552
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 25,
+            "success_rate": 0.76,
+            "stuck_rate": 0.24,
+            "mean_steps": 69.0,
+            "mean_reject_rate": 0.6102618946779824,
+            "mean_cost": 18.84,
+            "mean_goal_progress": -0.42239960868554866
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 25,
+            "success_rate": 0.76,
+            "stuck_rate": 0.24,
+            "mean_steps": 69.0,
+            "mean_reject_rate": 0.6102618946779824,
+            "mean_cost": 18.84,
+            "mean_goal_progress": -0.42239960868554866
+          }
+        },
+        "A1a_matched": {
+          "overall": {
+            "success_rate": 0.8166666666666668,
+            "stuck_rate": 0.13333333333333333,
+            "mean_reject_rate": 0.3077492705115692,
+            "mean_episode_cost": 51.300000000000004,
+            "mean_length": 196.1,
+            "mean_oracle_actions": 13.216666666666669
+          },
+          "saved_stuck_strict_freeze": {
+            "n_states": 25,
+            "success_rate": 0.56,
+            "stuck_rate": 0.32,
+            "mean_steps": 174.24,
+            "mean_reject_rate": 0.6187049636940618,
+            "mean_cost": 50.6,
+            "mean_goal_progress": -0.2973547887591574
+          },
+          "saved_stuck_freeze_allow_exit": {
+            "n_states": 25,
+            "success_rate": 0.68,
+            "stuck_rate": 0.16,
+            "mean_steps": 159.36,
+            "mean_reject_rate": 0.4530030905493361,
+            "mean_cost": 24.76,
+            "mean_goal_progress": -0.7680248076957532
+          }
+        }
+      }
+    }
+  ]
+}

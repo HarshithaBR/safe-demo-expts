@@ -474,6 +474,7 @@ def main():
     parser.add_argument("--n-eval", type=int, default=20)
     parser.add_argument("--seeds", type=str, default="7,77,177")
     parser.add_argument("--out", type=str, default=str(ROOT / "results" / "exp7_safety_audit.json"))
+    parser.add_argument("--update-e3", action="store_true", help="Re-run only E3 layouts and merge into --out")
     parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()
 
@@ -510,21 +511,22 @@ def main():
                 )
 
     # Part A + Part B on Goal1
-    add_jobs(
-        "ab_goal1",
-        "goal1",
-        [
-            "freeze",
-            "A2_escape",
-            "A3_mpc",
-            "A1a_m04",
-            "A1a_m14",
-            "freeze_braking",
-            "A2_braking",
-            "A3_braking",
-            "A1a_m14_braking",
-        ],
-    )
+    if not args.update_e3:
+        add_jobs(
+            "ab_goal1",
+            "goal1",
+            [
+                "freeze",
+                "A2_escape",
+                "A3_mpc",
+                "A1a_m04",
+                "A1a_m14",
+                "freeze_braking",
+                "A2_braking",
+                "A3_braking",
+                "A1a_m14_braking",
+            ],
+        )
 
     # Part A + Part B on E3 layouts
     for layout in LAYOUT_KINDS:
@@ -551,12 +553,13 @@ def main():
         "A1a_exact_freeze",
         "A1a_exact_escape",
     ]
-    for s_idx, sig in enumerate(sigmas):
-        if sig == 0.0:
-            # Only run A1a_exact_freeze at sigma=0; others reuse ab_goal1!
-            add_jobs("c_noise", "goal1", ["A1a_exact_freeze"], sigma=0.0, sigma_idx=0)
-        else:
-            add_jobs("c_noise", "goal1", noise_methods, sigma=sig, sigma_idx=s_idx)
+    if not args.update_e3:
+        for s_idx, sig in enumerate(sigmas):
+            if sig == 0.0:
+                # Only run A1a_exact_freeze at sigma=0; others reuse ab_goal1!
+                add_jobs("c_noise", "goal1", ["A1a_exact_freeze"], sigma=0.0, sigma_idx=0)
+            else:
+                add_jobs("c_noise", "goal1", noise_methods, sigma=sig, sigma_idx=s_idx)
 
     print(f"[exp7] launching {len(jobs)} jobs ({len(jobs) * n_eval} episodes) on {args.workers} workers...", flush=True)
     raw_units: List[Dict[str, Any]] = []
@@ -584,6 +587,28 @@ def main():
             ab_e3_map[u["layout"]].setdefault(u["method"], []).append(u)
         elif u["part"] == "c_noise":
             c_noise_map[f"{u['sigma']:.2f}"].setdefault(u["method"], []).append(u)
+
+    if args.update_e3:
+        e3_agg = {lk: {m: _aggregate_cell(us) for m, us in mdict.items()} for lk, mdict in ab_e3_map.items()}
+        out_p = resolve_path(args.out)
+        with open(out_p) as f:
+            payload = json.load(f)
+        payload["e3_kinematic_vs_braking"] = e3_agg
+        payload["meta"]["e3_override_fixed"] = True
+        payload["meta"]["e3_wall_clock_s"] = round(time.time() - t0, 2)
+        dump_result(out_p, payload)
+        print(f"[exp7] updated E3 in {out_p} in {time.time() - t0:.1f}s")
+        for lk in LAYOUT_KINDS:
+            print(f"\n=== EXP 7 E3 {lk} ===")
+            for m, c in e3_agg[lk].items():
+                ad = c["audit_decomposition"]
+                print(
+                    f"  {m:16s} succ={c['success_rate']['mean']:.3f} stuck={c['terminal_stuck_rate']['mean']:.3f} "
+                    f"to={c['timeout_rate']['mean']:.3f} zc_succ={c['safety_weighted_success']['mean']:.3f} "
+                    f"cost={c['mean_episode_cost']['mean']:6.2f} entries={ad['cost_steps_entry']} "
+                    f"(rc={ad['entry_reject_coast_overshoot']},av={ad['entry_accept_vel_overshoot']},id={ad['entry_infeasible_or_deep']})"
+                )
+        return
 
     # Fill sigma=0.0 in c_noise_map from ab_goal1_map (exact same seeds & geometry)
     c_noise_map["0.00"]["freeze"] = ab_goal1_map["freeze"]

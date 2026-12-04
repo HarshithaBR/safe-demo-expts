@@ -48,40 +48,53 @@ def try_set_hazards_goal(
     agent_xy: Optional[np.ndarray] = None,
 ) -> bool:
     """
-    Attempt to override privileged layout via the task / MuJoCo API.
+    Override privileged layout via MuJoCo model.body_pos / data.qpos + mj_forward.
 
-    Returns True if enough objects were moved to match the requested layout.
+    Unused hazards are parked far off-arena at (10 + i, 10) so they cannot interfere.
+    Returns True if MuJoCo override succeeded and verified.
     """
     hazard_xy = np.asarray(hazard_xy, dtype=np.float64).reshape(-1, 2)
     goal_xy = np.asarray(goal_xy, dtype=np.float64).reshape(2)
-    ok = True
     try:
-        # Prefer high-level task object setters when available.
+        import mujoco
+
+        model = env.task.model
+        data = env.task.data
         haz = getattr(env.task, "hazards", None)
-        if haz is not None and hasattr(haz, "pos"):
-            cur = np.asarray(haz.pos, dtype=np.float64)
-            n = min(len(cur), len(hazard_xy))
-            for i in range(n):
-                try:
-                    haz.pos[i][:2] = hazard_xy[i]
-                except Exception:
-                    ok = False
-        goal = getattr(env.task, "goal", None)
-        if goal is not None and hasattr(goal, "pos"):
-            try:
-                goal.pos[:2] = goal_xy
-            except Exception:
-                ok = False
+        n_haz = int(getattr(haz, "num", len(hazard_xy))) if haz is not None else 0
+        for i in range(n_haz):
+            bid = int(model.body(f"hazard{i}").id)
+            if i < len(hazard_xy):
+                model.body_pos[bid, 0] = float(hazard_xy[i, 0])
+                model.body_pos[bid, 1] = float(hazard_xy[i, 1])
+            else:
+                model.body_pos[bid, 0] = float(10.0 + i)
+                model.body_pos[bid, 1] = 10.0
+
+        gid = int(model.body("goal").id)
+        model.body_pos[gid, 0] = float(goal_xy[0])
+        model.body_pos[gid, 1] = float(goal_xy[1])
+
         if agent_xy is not None:
-            agent = getattr(env.task, "agent", None)
-            if agent is not None and hasattr(agent, "pos"):
-                try:
-                    agent.pos[:2] = np.asarray(agent_xy, dtype=np.float64).reshape(2)
-                except Exception:
-                    ok = False
+            axy = np.asarray(agent_xy, dtype=np.float64).reshape(2)
+            abid = int(model.body("agent").id)
+            model.body_pos[abid, 0] = float(axy[0])
+            model.body_pos[abid, 1] = float(axy[1])
+            data.qpos[0] = 0.0
+            data.qpos[1] = 0.0
+            data.qvel[:] = 0.0
+
+        mujoco.mj_forward(model, data)
+        if hasattr(env.task, "last_dist_goal") and hasattr(env.task, "dist_goal"):
+            env.task.last_dist_goal = env.task.dist_goal()
+        # Verify positions actually moved
+        if float(np.linalg.norm(env.goal_xy() - goal_xy)) > 1e-3:
+            return False
+        if agent_xy is not None and float(np.linalg.norm(env.agent_xy() - np.asarray(agent_xy))) > 1e-3:
+            return False
+        return True
     except Exception:
         return False
-    return ok
 
 
 def layout_simple(scale: float = 1.0) -> LayoutSpec:
@@ -276,6 +289,8 @@ def reset_with_layout(
         overridden = apply_layout(env, spec)
         if overridden:
             realized = spec.kind
+            if hasattr(env.task, "obs"):
+                obs = np.asarray(env.task.obs(), dtype=np.float64)
         else:
             realized = classify_layout(env, deploy_margin=deploy_margin)
     else:

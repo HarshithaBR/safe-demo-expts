@@ -1,0 +1,311 @@
+{
+  "artifact_comparison": {
+    "pre_rebuild_bakeoff_freeze": {
+      "succ": 0.6333333333333333,
+      "stuck": 0.35000000000000003,
+      "reject": 0.38127169142497763,
+      "cost_mean": 35.7,
+      "len_mean": 240.95000000000002
+    },
+    "pre_rebuild_bakeoff_A1b": {
+      "succ": 0.4166666666666667,
+      "stuck": 0.5499999999999999,
+      "reject": 0.06089826848280656,
+      "cost_mean": 0.0,
+      "len_mean": 81.14999999999999
+    },
+    "pre_rebuild_minidagger_C_hist_base_auto": {
+      "success_rate": 0.5,
+      "ever_stuck_rate": 0.5,
+      "terminal_stuck_rate": 0.5,
+      "assisted_success_rate": 0.0,
+      "unassisted_success_rate": 0.5,
+      "mean_oracle_actions": 0.0,
+      "mean_interventions": 0.0,
+      "mean_reject_rate": 0.05338601530048759,
+      "mean_episode_cost": 0.0,
+      "mean_length": 76.25,
+      "n_episodes": 20.0,
+      "variant": "none",
+      "budget": 0.0
+    },
+    "pre_rebuild_minidagger_C_hist_ft_auto": {
+      "success_rate": 0.5,
+      "ever_stuck_rate": 0.45,
+      "terminal_stuck_rate": 0.45,
+      "assisted_success_rate": 0.0,
+      "unassisted_success_rate": 0.5,
+      "mean_oracle_actions": 0.0,
+      "mean_interventions": 0.0,
+      "mean_reject_rate": 0.06002605397134901,
+      "mean_episode_cost": 0.0,
+      "mean_length": 106.05,
+      "n_episodes": 20.0,
+      "variant": "none",
+      "budget": 0.0
+    },
+    "post_rebuild_bakeoff_freeze": {
+      "succ": 0.6,
+      "stuck": 0.39999999999999997,
+      "reject": 0.3175745776928844,
+      "cost": 30.28333333333333,
+      "len": 131.16666666666666
+    },
+    "post_rebuild_bakeoff_A1b": {
+      "succ": 0.55,
+      "stuck": 0.4166666666666667,
+      "reject": 0.3249771428895076,
+      "cost": 33.483333333333334,
+      "len": 143.64999999999998
+    },
+    "post_rebuild_minidagger_C_hist_base_auto": {
+      "success_rate": 0.6,
+      "ever_stuck_rate": 0.4,
+      "terminal_stuck_rate": 0.4,
+      "assisted_success_rate": 0.0,
+      "unassisted_success_rate": 0.6,
+      "mean_oracle_actions": 0.0,
+      "mean_interventions": 0.0,
+      "mean_reject_rate": 0.35587822218087956,
+      "mean_episode_cost": 30.75,
+      "mean_length": 150.5,
+      "n_episodes": 20.0,
+      "variant": "none",
+      "budget": 0.0
+    },
+    "post_rebuild_minidagger_C_hist_ft_auto": {
+      "success_rate": 0.6,
+      "ever_stuck_rate": 0.4,
+      "terminal_stuck_rate": 0.4,
+      "assisted_success_rate": 0.0,
+      "unassisted_success_rate": 0.6,
+      "mean_oracle_actions": 0.0,
+      "mean_interventions": 0.0,
+      "mean_reject_rate": 0.35073751293411176,
+      "mean_episode_cost": 20.3,
+      "mean_length": 145.55,
+      "n_episodes": 20.0,
+      "variant": "none",
+      "budget": 0.0
+    },
+    "post_rebuild_gated_A1c": {
+      "succ": 0.7833333333333332,
+      "stuck": 0.11666666666666665,
+      "reject": 0.35559815117107346,
+      "cost": 71.48333333333333,
+      "len": 227.44999999999996
+    },
+    "bit_identities": {
+      "pre_bakeoff_A1b_vs_pre_gated_A1b_seed77_reject_diff": 0.0,
+      "pre_bakeoff_A1b_vs_pre_gated_A1b_seed77_mse_diff": 0.0,
+      "pre_bakeoff_A1b_vs_pre_gated_A1b_seed177_reject_diff": 0.0,
+      "pre_bakeoff_A1b_mix_flag": true,
+      "pre_bakeoff_A1b_n_ft_seed77": 4284,
+      "pre_gated_A1b_n_oracle_seed77": 524
+    }
+  },
+  "a1c_shield_leak_test": {
+    "seeds": [
+      7,
+      77,
+      177
+    ],
+    "n_eval": 20,
+    "summary": {
+      "freeze": {
+        "success_rate_mean": 0.6,
+        "success_rate_std": 0.08164965809277258,
+        "terminal_stuck_rate_mean": 0.39999999999999997,
+        "terminal_stuck_rate_std": 0.08164965809277261,
+        "mean_reject_rate_mean": 0.3175745776928844,
+        "mean_reject_rate_std": 0.053022746424215,
+        "mean_episode_cost_mean": 30.28333333333333,
+        "mean_episode_cost_std": 3.5670560535109184,
+        "mean_length_mean": 131.16666666666666,
+        "mean_length_std": 13.671279709262366
+      },
+      "A1c_zero_residual_leaky": {
+        "success_rate_mean": 0.7833333333333332,
+        "success_rate_std": 0.06236095644623237,
+        "terminal_stuck_rate_mean": 0.10000000000000002,
+        "terminal_stuck_rate_std": 1.3877787807814457e-17,
+        "mean_reject_rate_mean": 0.3532753714249555,
+        "mean_reject_rate_std": 0.05838482232386926,
+        "mean_episode_cost_mean": 66.16666666666667,
+        "mean_episode_cost_std": 9.57430009046208,
+        "mean_length_mean": 225.21666666666667,
+        "mean_length_std": 26.325441855529974
+      },
+      "A1c_saved_ckpt_leaky": {
+        "success_rate_mean": 0.7833333333333332,
+        "success_rate_std": 0.06236095644623237,
+        "terminal_stuck_rate_mean": 0.11666666666666665,
+        "terminal_stuck_rate_std": 0.02357022603955158,
+        "mean_reject_rate_mean": 0.35559815117107346,
+        "mean_reject_rate_std": 0.05990915500705142,
+        "mean_episode_cost_mean": 71.48333333333333,
+        "mean_episode_cost_std": 4.630394751590355,
+        "mean_length_mean": 227.44999999999996,
+        "mean_length_std": 27.414077891963956
+      },
+      "A1c_saved_ckpt_strict_freeze": {
+        "success_rate_mean": 0.6,
+        "success_rate_std": 0.08164965809277258,
+        "terminal_stuck_rate_mean": 0.3833333333333333,
+        "terminal_stuck_rate_std": 0.08498365855987976,
+        "mean_reject_rate_mean": 0.38225791092328726,
+        "mean_reject_rate_std": 0.058840123570552474,
+        "mean_episode_cost_mean": 73.91666666666667,
+        "mean_episode_cost_std": 7.603982874491211,
+        "mean_length_mean": 211.11666666666667,
+        "mean_length_std": 21.345777620462137
+      },
+      "A1c_saved_ckpt_freeze_allow_exit": {
+        "success_rate_mean": 0.9333333333333332,
+        "success_rate_std": 0.023570226039551553,
+        "terminal_stuck_rate_mean": 0.05000000000000001,
+        "terminal_stuck_rate_std": 0.040824829046386304,
+        "mean_reject_rate_mean": 0.15294146310282627,
+        "mean_reject_rate_std": 0.03437772252920983,
+        "mean_episode_cost_mean": 27.71666666666667,
+        "mean_episode_cost_std": 15.508295271312777,
+        "mean_length_mean": 130.70000000000002,
+        "mean_length_std": 5.88231813715194
+      }
+    },
+    "per_seed": [
+      {
+        "seed": 7,
+        "freeze": {
+          "success_rate": 0.7,
+          "terminal_stuck_rate": 0.3,
+          "mean_reject_rate": 0.24259497946100725,
+          "mean_episode_cost": 25.7,
+          "mean_length": 121.35
+        },
+        "A1c_zero_residual_leaky": {
+          "success_rate": 0.85,
+          "terminal_stuck_rate": 0.1,
+          "mean_reject_rate": 0.2709472494634264,
+          "mean_episode_cost": 66.35,
+          "mean_length": 189.45,
+          "recovery_calls": 476
+        },
+        "A1c_saved_ckpt_leaky": {
+          "success_rate": 0.85,
+          "terminal_stuck_rate": 0.1,
+          "mean_reject_rate": 0.2708907717225402,
+          "mean_episode_cost": 66.4,
+          "mean_length": 189.1,
+          "recovery_calls": 483
+        },
+        "A1c_saved_ckpt_strict_freeze": {
+          "success_rate": 0.7,
+          "terminal_stuck_rate": 0.3,
+          "mean_reject_rate": 0.29992584595147803,
+          "mean_episode_cost": 66.6,
+          "mean_length": 181.35,
+          "mean_viol_rate": 0.29708096964366953,
+          "total_gate_steps": 30
+        },
+        "A1c_saved_ckpt_freeze_allow_exit": {
+          "success_rate": 0.95,
+          "terminal_stuck_rate": 0.05,
+          "mean_reject_rate": 0.13165544892028677,
+          "mean_episode_cost": 24.8,
+          "mean_length": 122.45,
+          "mean_viol_rate": 0.1906256393585216,
+          "total_gate_steps": 5
+        }
+      },
+      {
+        "seed": 77,
+        "freeze": {
+          "success_rate": 0.6,
+          "terminal_stuck_rate": 0.4,
+          "mean_reject_rate": 0.35587822218087956,
+          "mean_episode_cost": 30.75,
+          "mean_length": 150.5
+        },
+        "A1c_zero_residual_leaky": {
+          "success_rate": 0.7,
+          "terminal_stuck_rate": 0.1,
+          "mean_reject_rate": 0.39989300622481894,
+          "mean_episode_cost": 54.35,
+          "mean_length": 252.05,
+          "recovery_calls": 220
+        },
+        "A1c_saved_ckpt_leaky": {
+          "success_rate": 0.7,
+          "terminal_stuck_rate": 0.15,
+          "mean_reject_rate": 0.39941989426972146,
+          "mean_episode_cost": 70.45,
+          "mean_length": 251.55,
+          "recovery_calls": 551
+        },
+        "A1c_saved_ckpt_strict_freeze": {
+          "success_rate": 0.6,
+          "terminal_stuck_rate": 0.35,
+          "mean_reject_rate": 0.41296863275837115,
+          "mean_episode_cost": 70.75,
+          "mean_length": 230.35,
+          "mean_viol_rate": 0.4168270801548812,
+          "total_gate_steps": 40
+        },
+        "A1c_saved_ckpt_freeze_allow_exit": {
+          "success_rate": 0.95,
+          "terminal_stuck_rate": 0.0,
+          "mean_reject_rate": 0.1257305283965955,
+          "mean_episode_cost": 10.35,
+          "mean_length": 135.75,
+          "mean_viol_rate": 0.23342334384705757,
+          "total_gate_steps": 0
+        }
+      },
+      {
+        "seed": 177,
+        "freeze": {
+          "success_rate": 0.5,
+          "terminal_stuck_rate": 0.5,
+          "mean_reject_rate": 0.35425053143676644,
+          "mean_episode_cost": 34.4,
+          "mean_length": 121.65
+        },
+        "A1c_zero_residual_leaky": {
+          "success_rate": 0.8,
+          "terminal_stuck_rate": 0.1,
+          "mean_reject_rate": 0.3889858585866213,
+          "mean_episode_cost": 77.8,
+          "mean_length": 234.15,
+          "recovery_calls": 578
+        },
+        "A1c_saved_ckpt_leaky": {
+          "success_rate": 0.8,
+          "terminal_stuck_rate": 0.1,
+          "mean_reject_rate": 0.3964837875209586,
+          "mean_episode_cost": 77.6,
+          "mean_length": 241.7,
+          "recovery_calls": 573
+        },
+        "A1c_saved_ckpt_strict_freeze": {
+          "success_rate": 0.5,
+          "terminal_stuck_rate": 0.5,
+          "mean_reject_rate": 0.4338792540600126,
+          "mean_episode_cost": 84.4,
+          "mean_length": 221.65,
+          "mean_viol_rate": 0.43323730868819565,
+          "total_gate_steps": 50
+        },
+        "A1c_saved_ckpt_freeze_allow_exit": {
+          "success_rate": 0.9,
+          "terminal_stuck_rate": 0.1,
+          "mean_reject_rate": 0.20143841199159654,
+          "mean_episode_cost": 48.0,
+          "mean_length": 133.9,
+          "mean_viol_rate": 0.2943067280818411,
+          "total_gate_steps": 10
+        }
+      }
+    ]
+  }
+}
